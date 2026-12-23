@@ -19,7 +19,6 @@
 package dev.octoshrimpy.quik.feature.main
 
 import android.view.ViewGroup
-import android.view.WindowManager
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -129,6 +128,8 @@ class MainActivity : QkThemedActivity(), MainView {
     private val openVault = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) vaultOpened.onNext(NavItem.HIDDEN)
     }
+    override var showsHiddenChats = false
+        private set
     private val filterChips = mutableMapOf<InboxFilter, View>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -243,7 +244,11 @@ class MainActivity : QkThemedActivity(), MainView {
         filterChips.forEach { (filter, chip) ->
             chip.isActivated = filter == (state.page as? Inbox)?.filter
         }
-        if (hiddenPage) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        if (showsHiddenChats != hiddenPage) {
+            showsHiddenChats = hiddenPage
+            secureWindow()
+        }
+        binding.recyclerView.alpha = 1f
 
         binding.toolbar.menu.apply {
             findItem(R.id.select_all)?.isVisible =
@@ -378,6 +383,16 @@ class MainActivity : QkThemedActivity(), MainView {
                 snackbarBinding.snackbarMessage.setText(R.string.main_permission_notifications)
                 snackbarBinding.snackbarButton.setText(R.string.main_permission_allow)
             }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // The list of hidden chats closes when the app was left for a while
+        if (showsHiddenChats && !appLock.vaultOpen) {
+            binding.recyclerView.alpha = 0f
+            homeIntent.onNext(Unit)
+            homeIntent.onNext(Unit)
         }
     }
 

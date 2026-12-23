@@ -98,9 +98,12 @@ abstract class QkActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(show)
     }
 
+    /** True while the screen lists hidden chats */
+    protected open val showsHiddenChats: Boolean get() = false
+
     /** Hides the window from screenshots and the recent apps list */
-    private fun secureWindow() {
-        if (prefs.disableScreenshots.get() || prefs.appLock.get() || appLock.isHidden(this)) {
+    protected fun secureWindow() {
+        if (showsHiddenChats || prefs.disableScreenshots.get() || prefs.appLock.get() || appLock.isHidden(this)) {
             window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         } else {
             window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
