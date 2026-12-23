@@ -38,6 +38,8 @@ buildscript {
 
     repositories {
         google()
+        // Google's mirror of Maven Central: the original rate-limits shared CI addresses
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         maven { url "https://jitpack.io" }
         maven { url 'https://maven.google.com' }
         maven {
@@ -59,7 +61,7 @@ buildscript {
 allprojects {
     repositories {
         google()
-        jcenter()
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         maven { url "https://jitpack.io" }
         maven { url 'https://maven.google.com' }
         maven {
@@ -67,6 +69,7 @@ allprojects {
             url 'https://oss.sonatype.org/content/repositories/snapshots'
         }
         mavenCentral()
+        jcenter()
     }
 }
 
