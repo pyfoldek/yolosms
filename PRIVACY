@@ -1,5 +1,4 @@
-# Google Play Privacy Policy
+YoloSMS does not collect, store or send any data about you.
 
-I do not collect data. This applies to the following apps:
-
-* https://play.google.com/store/apps/details?id=dev.octoshrimpy.quik
+The app has no internet permission. Messages stay in the system SMS storage and in
+the app's private database on the device. MMS are transferred by Android itself.
