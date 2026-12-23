@@ -1,21 +1,16 @@
-<p align="center">
-  <img src="docs/icon.png" alt="YoloSMS" width="112">
-</p>
+<p align="center"><img src="docs/icon.svg" width="120" alt="YoloSMS"></p>
 
 <h1 align="center">YoloSMS</h1>
 
-<p align="center">Большой, плотный и круглый SMS-клиент для Android без доступа в интернет.</p>
-
-<p align="center"><a href="https://github.com/pyfoldek/yolosms/releases/latest"><b>Скачать APK</b></a></p>
-
-## Скриншоты
+<p align="center">Большой, плотный и круглый SMS-клиент<br>без доступа в интернет</p>
 
 <p align="center">
-  <img src="docs/screens/chats.png" width="23%" alt="Чаты">
-  <img src="docs/screens/chat.png" width="23%" alt="Переписка">
-  <img src="docs/screens/settings.png" width="23%" alt="Настройки">
-  <img src="docs/screens/dark.png" width="23%" alt="Тёмная тема">
+  <img src="https://img.shields.io/badge/Android-6%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android: 6+">
+  <a href="https://github.com/octoshrimpy/quik"><img src="https://img.shields.io/badge/%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B0-QUIK-6750A4?style=for-the-badge" alt="основа: QUIK"></a>
+  <img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0-4F378B?style=for-the-badge" alt="лицензия: GPL-3.0">
 </p>
+
+<p align="center"><a href="https://github.com/pyfoldek/yolosms/releases/latest"><b>Скачать APK</b></a> · <a href="https://yolo.pyfold.org">Все приложения Yolo</a></p>
 
 ## Приватность
 
