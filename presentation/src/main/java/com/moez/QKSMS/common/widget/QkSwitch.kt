@@ -50,15 +50,19 @@ class QkSwitch @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
                     intArrayOf(android.R.attr.state_checked),
                     intArrayOf())
 
+            setThumbResource(R.drawable.switch_thumb)
+            setTrackResource(R.drawable.switch_track)
+            background = null
+
             thumbTintList = ColorStateList(states, intArrayOf(
-                    context.resolveThemeColor(R.attr.switchThumbDisabled),
-                    colors.theme().theme,
-                    context.resolveThemeColor(R.attr.switchThumbEnabled)))
+                    context.resolveThemeColor(R.attr.yoloOutline).withAlpha(0x60),
+                    context.resolveThemeColor(R.attr.yoloOnPrimary),
+                    context.resolveThemeColor(R.attr.yoloOutline)))
 
             trackTintList = ColorStateList(states, intArrayOf(
-                    context.resolveThemeColor(R.attr.switchTrackDisabled),
-                    colors.theme().theme.withAlpha(0x4D),
-                    context.resolveThemeColor(R.attr.switchTrackEnabled)))
+                    context.resolveThemeColor(R.attr.yoloCardHigh),
+                    context.resolveThemeColor(R.attr.yoloPrimary),
+                    context.resolveThemeColor(R.attr.yoloCardHighest)))
         }
     }
 }

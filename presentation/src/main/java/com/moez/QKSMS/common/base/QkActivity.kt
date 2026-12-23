@@ -29,12 +29,14 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.util.Preferences
+import dev.octoshrimpy.quik.yolo.AppLock
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.Subject
 import javax.inject.Inject
 
 abstract class QkActivity : AppCompatActivity() {
     @Inject lateinit var prefs: Preferences
+    @Inject lateinit var appLock: AppLock
 
     protected val menu: Subject<Menu> = BehaviorSubject.create()
 
@@ -45,12 +47,12 @@ abstract class QkActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         onNewIntent(intent)
-        disableScreenshots(prefs.disableScreenshots.get())
+        secureWindow()
     }
 
     override fun onResume() {
         super.onResume()
-        disableScreenshots(prefs.disableScreenshots.get())
+        secureWindow()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -96,9 +98,10 @@ abstract class QkActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(show)
     }
 
-    private fun disableScreenshots(disableScreenshots: Boolean) {
-        if (disableScreenshots) {
-            window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+    /** Hides the window from screenshots and the recent apps list */
+    private fun secureWindow() {
+        if (prefs.disableScreenshots.get() || prefs.appLock.get() || appLock.isHidden(this)) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         } else {
             window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
         }

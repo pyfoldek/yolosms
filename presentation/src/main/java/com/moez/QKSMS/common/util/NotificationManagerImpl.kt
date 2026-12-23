@@ -56,7 +56,9 @@ import dev.octoshrimpy.quik.repository.ConversationRepository
 import dev.octoshrimpy.quik.repository.MessageRepository
 import dev.octoshrimpy.quik.util.GlideApp
 import dev.octoshrimpy.quik.util.PhoneNumberUtils
+import dev.octoshrimpy.quik.util.OtpParser
 import dev.octoshrimpy.quik.util.Preferences
+import dev.octoshrimpy.quik.yolo.CopyCodeReceiver
 import dev.octoshrimpy.quik.util.tryOrNull
 import timber.log.Timber
 import javax.inject.Inject
@@ -106,7 +108,7 @@ class NotificationManagerImpl @Inject constructor(
     override fun getForegroundNotificationForWorkersOnOlderAndroids(): Notification {
         val faqIntent = Intent(
             Intent.ACTION_VIEW,
-            "https://github.com/quik-sms/quik/wiki/Frequently-Asked-Questions#why-do-i-have-a-persistent-notification-saying-receiving-messages".toUri()
+            "https://github.com/pyfoldek/yolosms".toUri()
         )
         val faqPendingIntent = PendingIntent.getActivity(
             context, 0, faqIntent, PendingIntent.FLAG_IMMUTABLE
@@ -145,6 +147,11 @@ class NotificationManagerImpl @Inject constructor(
         if (messages.isEmpty()) {
             notificationManager.cancel(threadId.toInt())
             notificationManager.cancel(threadId.toInt() + 100000)
+            return
+        }
+
+        if (prefs.isHidden(threadId)) {
+            notifyHidden(threadId, messages.size)
             return
         }
 
@@ -285,6 +292,19 @@ class NotificationManagerImpl @Inject constructor(
             notification.addPerson(recipient.toPerson(context, colors))
         }
 
+        // One-time code: offer to copy it right from the notification. The code itself is not in the
+        // label, because actions can be visible on the lock screen
+        messages.lastOrNull { !it.isMe() }?.getText()?.let(OtpParser::find)?.let { code ->
+            val intent = Intent(context, CopyCodeReceiver::class.java).putExtra("code", code)
+            val pi = PendingIntent.getBroadcast(context, threadId.toInt(), intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            notification.addAction(
+                NotificationCompat.Action.Builder(
+                    R.drawable.ic_content_copy_black_24dp, context.getString(R.string.yolo_copy_code), pi
+                ).build()
+            )
+        }
+
         // Add the action buttons
         val actionLabels = context.resources.getStringArray(R.array.notification_actions)
         listOf(prefs.notifAction1, prefs.notifAction2, prefs.notifAction3)
@@ -398,6 +418,24 @@ class NotificationManagerImpl @Inject constructor(
         }
     }
 
+    /** Says that something arrived without telling from whom, and opens the locked chat */
+    private fun notifyHidden(threadId: Long, count: Int) {
+        val intent = Intent(context, ComposeActivity::class.java).putExtra("threadId", threadId)
+        val contentPI = PendingIntent.getActivity(context, threadId.toInt(), intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val notification = NotificationCompat.Builder(context, DEFAULT_CHANNEL_ID)
+            .setCategory(NotificationCompat.CATEGORY_MESSAGE)
+            .setColor(colors.theme().theme)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setAutoCancel(true)
+            .setContentIntent(contentPI)
+            .setContentTitle(context.getString(R.string.app_name))
+            .setContentText(context.resources.getQuantityString(R.plurals.notification_new_messages, count, count))
+            .build()
+        notificationManager.notify(threadId.toInt(), notification)
+    }
+
     override fun notifyFailed(msgId: Long) {
         val message = messageRepo.getMessage(msgId)
 
@@ -441,7 +479,8 @@ class NotificationManagerImpl @Inject constructor(
 
         val notification = NotificationCompat.Builder(context, getChannelIdForNotification(threadId))
                 .setContentTitle(context.getString(R.string.notification_message_failed_title))
-                .setContentText(context.getString(R.string.notification_message_failed_text, conversation.getTitle()))
+                .setContentText(context.getString(R.string.notification_message_failed_text,
+                    if (prefs.isHidden(threadId)) context.getString(R.string.app_name) else conversation.getTitle()))
                 .addAction(resendAction)
                 .setColor(colors.theme(lastRecipient).theme)
                 .setPriority(NotificationManagerCompat.IMPORTANCE_MAX)
@@ -519,7 +558,7 @@ class NotificationManagerImpl @Inject constructor(
                         lightColor = Color.WHITE
                         enableVibration(true)
                         vibrationPattern = VIBRATE_PATTERN
-                        lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+                        lockscreenVisibility = Notification.VISIBILITY_PRIVATE
                         setSound(prefs.ringtone().get().let(Uri::parse), AudioAttributes.Builder()
                                 .setUsage(AudioAttributes.USAGE_NOTIFICATION)
                                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)

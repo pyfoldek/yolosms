@@ -18,6 +18,13 @@
  */
 package dev.octoshrimpy.quik.feature.settings
 
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import com.f2prateek.rx.preferences2.Preference
+import dev.octoshrimpy.quik.common.Navigator
+import dev.octoshrimpy.quik.common.util.extensions.makeToast
+import dev.octoshrimpy.quik.yolo.AppLock
+import dev.octoshrimpy.quik.common.widget.preferenceViews
 import android.animation.ObjectAnimator
 import android.app.TimePickerDialog
 import android.content.Context
@@ -72,6 +79,17 @@ class SettingsController : QkController<SettingsControllerBinding, SettingsView,
 
     @Inject override lateinit var presenter: SettingsPresenter
 
+    @Inject lateinit var prefs: Preferences
+    @Inject lateinit var lock: AppLock
+    @Inject lateinit var navigator: Navigator
+
+    /** Rows that only read and write one preference, or open another screen, without the presenter */
+    private val ownRows = setOf(
+        R.id.corners, R.id.density, R.id.backdrop, R.id.coloredBubbles, R.id.squareAvatars, R.id.appLock,
+        R.id.appLockTimeout, R.id.discreet, R.id.cleanLinks, R.id.codeLifetime, R.id.scheduled, R.id.blocking,
+        R.id.backup, R.id.messageUtils
+    )
+
     private val signatureDialog: TextInputDialog by lazy {
         TextInputDialog(activity!!, context.getString(R.string.settings_signature_title), signatureSubject::onNext)
     }
@@ -85,10 +103,6 @@ class SettingsController : QkController<SettingsControllerBinding, SettingsView,
     init {
         appComponent.inject(this)
         retainViewMode = RetainViewMode.RETAIN_DETACH
-
-        colors.themeObservable()
-                .autoDisposable(scope())
-                .subscribe { activity?.recreate() }
     }
 
     override fun onViewCreated() {
@@ -111,15 +125,63 @@ class SettingsController : QkController<SettingsControllerBinding, SettingsView,
     override fun onAttach(view: View) {
         super.onAttach(view)
         presenter.bindIntents(this)
+        bindOwnRows()
         setTitle(R.string.title_settings)
         showBackButton(true)
     }
 
-    override fun preferenceClicks(): Observable<PreferenceView> = (0 until binding.preferences.childCount)
-            .map { index -> binding.preferences.getChildAt(index) }
-            .mapNotNull { view -> view as? PreferenceView }
+    override fun preferenceClicks(): Observable<PreferenceView> = binding.preferences.preferenceViews().filter { it.id !in ownRows }
             .map { preference -> preference.clicks().map { preference } }
             .let { preferences -> Observable.merge(preferences) }
+
+    private fun bindOwnRows() {
+        choice(binding.corners, prefs.corners, R.array.yolo_corners, listOf(0, 1, 2))
+        choice(binding.density, prefs.density, R.array.yolo_densities, listOf(0, 1, 2))
+        choice(binding.backdrop, prefs.backdrop, R.array.yolo_backdrops, listOf(0, 1, 2))
+        choice(binding.appLockTimeout, prefs.appLockTimeout, R.array.yolo_lock_timeouts, listOf(0, 60, 300, 900))
+        choice(binding.codeLifetime, prefs.codeLifetime, R.array.yolo_code_lifetimes, listOf(0, 1, 7, 30))
+
+        toggle(binding.coloredBubbles, prefs.coloredBubbles)
+        toggle(binding.squareAvatars, prefs.squareAvatars)
+        toggle(binding.discreet, prefs.discreet)
+        toggle(binding.cleanLinks, prefs.cleanLinks)
+        toggle(binding.appLock, prefs.appLock) {
+            if (lock.isDeviceSecure) lock.unlock(false)
+            else context.makeToast(R.string.yolo_need_screen_lock, Toast.LENGTH_LONG)
+            lock.isDeviceSecure || prefs.appLock.get()
+        }
+        prefs.appLock.asObservable()
+            .autoDisposable(scope())
+            .subscribe { binding.appLockTimeout.setVisible(it) }
+
+        binding.scheduled.setOnClickListener { navigator.showScheduled(null) }
+        binding.blocking.setOnClickListener { navigator.showBlockedConversations() }
+        binding.backup.setOnClickListener { navigator.showBackup() }
+        binding.messageUtils.setOnClickListener { navigator.showMessageUtils() }
+    }
+
+    private fun toggle(row: PreferenceView, pref: Preference<Boolean>, allowed: () -> Boolean = { true }) {
+        pref.asObservable()
+            .autoDisposable(scope())
+            .subscribe { row.checkbox?.isChecked = it }
+        row.setOnClickListener { if (allowed()) pref.set(!pref.get()) }
+    }
+
+    private fun choice(row: PreferenceView, pref: Preference<Int>, labels: Int, values: List<Int>) {
+        val names = context.resources.getStringArray(labels)
+        pref.asObservable()
+            .autoDisposable(scope())
+            .subscribe { row.summary = names[values.indexOf(it).coerceAtLeast(0)] }
+        row.setOnClickListener {
+            AlertDialog.Builder(activity!!)
+                .setTitle(row.title)
+                .setSingleChoiceItems(names, values.indexOf(pref.get())) { dialog, index ->
+                    dialog.dismiss()
+                    pref.set(values[index])
+                }
+                .show()
+        }
+    }
 
     override fun aboutLongClicks(): Observable<*> = binding.about.longClicks()
 

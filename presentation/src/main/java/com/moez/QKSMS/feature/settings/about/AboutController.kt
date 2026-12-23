@@ -18,6 +18,7 @@
  */
 package dev.octoshrimpy.quik.feature.settings.about
 
+import dev.octoshrimpy.quik.common.widget.preferenceViews
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -53,9 +54,7 @@ class AboutController : QkController<AboutControllerBinding, AboutView, Unit, Ab
         showBackButton(true)
     }
 
-    override fun preferenceClicks(): Observable<PreferenceView> = (0 until binding.preferences.childCount)
-            .map { index -> binding.preferences.getChildAt(index) }
-            .mapNotNull { view -> view as? PreferenceView }
+    override fun preferenceClicks(): Observable<PreferenceView> = binding.preferences.preferenceViews()
             .map { preference -> preference.clicks().map { preference } }
             .let { preferences -> Observable.merge(preferences) }
 

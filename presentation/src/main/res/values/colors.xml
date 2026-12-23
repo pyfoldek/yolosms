@@ -28,14 +28,15 @@
     <color name="toolbarDark">#1d262b</color>
     <color name="toolbarTranslucent">#88000000</color>
 
-    <color name="backgroundLight">#FFFFFF</color>
-    <color name="backgroundDark">#192025</color>
+    <color name="launchSurface">#F2F0F7</color>
+    <color name="backgroundLight">#F2F0F7</color>
+    <color name="backgroundDark">#16141B</color>
 
-    <color name="textPrimary">#49555F</color>
+    <color name="textPrimary">#1C1B20</color>
     <color name="textPrimaryDisabled">#4C49555F</color>
-    <color name="textSecondary">#70808D</color>
+    <color name="textSecondary">#4A4753</color>
     <color name="textSecondaryDisabled">#4C70808D</color>
-    <color name="textTertiary">#B7B9C0</color>
+    <color name="textTertiary">#7A7684</color>
 
     <color name="textPrimaryDark">#FFFFFFFF</color>
     <color name="textPrimaryDisabledDark">#7FFFFFFF</color>

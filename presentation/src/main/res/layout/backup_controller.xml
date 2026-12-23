@@ -36,6 +36,14 @@
             android:animateLayoutChanges="true"
             android:orientation="vertical">
 
+            <dev.octoshrimpy.quik.yolo.CardGroup
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="4dp">
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/progress"
                 android:layout_width="match_parent"
@@ -134,11 +142,6 @@
                 app:summary="@string/backup_restore_summary"
                 app:title="@string/backup_restore_title" />
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?android:attr/divider" />
-
             <dev.octoshrimpy.quik.common.widget.QkTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -146,6 +149,8 @@
                 android:text="@string/backup_disclaimer"
                 android:textColor="?android:attr/textColorTertiary"
                 app:textSize="secondary" />
+
+            </dev.octoshrimpy.quik.yolo.CardGroup>
 
         </LinearLayout>
 

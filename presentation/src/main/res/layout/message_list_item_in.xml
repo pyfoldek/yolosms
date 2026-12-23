@@ -167,6 +167,21 @@
         </LinearLayout>
 
         <dev.octoshrimpy.quik.common.widget.QkTextView
+            android:id="@+id/copyCode"
+            style="@style/FilterChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="64dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/code_chip"
+            android:drawableStart="@drawable/yolo_copy"
+            android:drawablePadding="8dp"
+            android:textColor="?attr/yoloOnPrimary"
+            android:visibility="gone"
+            tools:text="123456"
+            tools:visibility="visible" />
+
+        <dev.octoshrimpy.quik.common.widget.QkTextView
             android:id="@+id/status"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

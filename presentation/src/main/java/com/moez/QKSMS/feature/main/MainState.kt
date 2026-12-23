@@ -20,14 +20,13 @@ package dev.octoshrimpy.quik.feature.main
 
 import dev.octoshrimpy.quik.model.Conversation
 import dev.octoshrimpy.quik.model.SearchResult
+import dev.octoshrimpy.quik.repository.InboxFilter
 import dev.octoshrimpy.quik.repository.SyncRepository
 import io.realm.RealmResults
 
 data class MainState(
     val hasError: Boolean = false,
     val page: MainPage = Inbox(),
-    val drawerOpen: Boolean = false,
-    val showRating: Boolean = false,
     val syncing: SyncRepository.SyncProgress = SyncRepository.SyncProgress.Idle,
     val defaultSms: Boolean = true,
     val smsPermission: Boolean = true,
@@ -40,6 +39,7 @@ data class MainState(
 sealed class MainPage
 
 data class Inbox(
+    val filter: InboxFilter = InboxFilter.ALL,
     val addContact: Boolean = false,
     val markPinned: Boolean = true,
     val markRead: Boolean = false,
@@ -53,6 +53,7 @@ data class Searching(
 ) : MainPage()
 
 data class Archived(
+    val hidden: Boolean = false,
     val addContact: Boolean = false,
     val markPinned: Boolean = true,
     val markRead: Boolean = false,

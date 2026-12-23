@@ -31,7 +31,7 @@ import javax.inject.Inject
 import javax.inject.Named
 
 class ThemePickerPresenter @Inject constructor(
-    prefs: Preferences,
+    private val prefs: Preferences,
     @Named("recipientId") private val recipientId: Long,
     private val colors: Colors,
     private val navigator: Navigator,
@@ -53,6 +53,7 @@ class ThemePickerPresenter @Inject constructor(
                 .subscribe { color ->
                     theme.set(color)
                     if (recipientId == 0L) {
+                        prefs.customAccent.set(true)
                         widgetManager.updateTheme()
                     }
                 }
@@ -75,6 +76,7 @@ class ThemePickerPresenter @Inject constructor(
             .withLatestFrom(view.hsvThemeSelected()) { _, color ->
                 theme.set(color)
                 if (recipientId == 0L) {
+                    prefs.customAccent.set(true)
                     widgetManager.updateTheme()
                 }
             }

@@ -108,8 +108,8 @@ class Preferences @Inject constructor(
     val nightEnd = rxPrefs.getString("nightEnd", "6:00")
     val black = rxPrefs.getBoolean("black", false)
     val autoColor = rxPrefs.getBoolean("autoColor", true)
-    val systemFont = rxPrefs.getBoolean("systemFont", false)
-    val showStt = rxPrefs.getBoolean("showStt", true)
+    val systemFont = rxPrefs.getBoolean("systemFont", true)
+    val showStt = rxPrefs.getBoolean("showStt", false)
     val showSttOffsetX = rxPrefs.getFloat("showSttOffsetX", Float.MIN_VALUE)
     val showSttOffsetY = rxPrefs.getFloat("showSttOffsetY", Float.MIN_VALUE)
     val textSize = rxPrefs.getInteger("textSize", TEXT_SIZE_NORMAL)
@@ -137,6 +137,23 @@ class Preferences @Inject constructor(
     val logging = rxPrefs.getBoolean("logging", false)
     val unreadAtTop = rxPrefs.getBoolean("unreadAtTop", false)
 
+    // Look. Palette 0 follows the wallpaper and needs Android 12
+    val palette = rxPrefs.getInteger("palette", if (Build.VERSION.SDK_INT >= 31) 0 else 1)
+    val customAccent = rxPrefs.getBoolean("customAccent", false)
+    val corners = rxPrefs.getInteger("corners", 1)
+    val density = rxPrefs.getInteger("density", 1)
+    val coloredBubbles = rxPrefs.getBoolean("coloredBubbles", false)
+    val squareAvatars = rxPrefs.getBoolean("squareAvatars", false)
+    val backdrop = rxPrefs.getInteger("backdrop", 1)
+
+    // Privacy
+    val appLock = rxPrefs.getBoolean("appLock", false)
+    val appLockTimeout = rxPrefs.getInteger("appLockTimeout", 0) // seconds
+    val hiddenThreads = rxPrefs.getStringSet("hiddenThreads", emptySet())
+    val discreet = rxPrefs.getBoolean("discreet", false)
+    val cleanLinks = rxPrefs.getBoolean("cleanLinks", true)
+    val codeLifetime = rxPrefs.getInteger("codeLifetime", 0) // days, 0 keeps codes
+
     val autoDeduplicate = rxPrefs.getBoolean("autoDeduplicateMessages", false)
 
     init {
@@ -151,6 +168,13 @@ class Preferences @Inject constructor(
             })
             nightModeSummary.delete()
         }
+    }
+
+    fun isHidden(threadId: Long): Boolean = threadId.toString() in hiddenThreads.get()
+
+    fun setHidden(threadIds: Collection<Long>, hidden: Boolean) {
+        val ids = threadIds.map { it.toString() }
+        hiddenThreads.set(if (hidden) hiddenThreads.get() + ids else hiddenThreads.get() - ids.toSet())
     }
 
     /**

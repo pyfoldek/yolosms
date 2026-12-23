@@ -27,6 +27,13 @@ import io.realm.RealmResults
 
 interface ConversationRepository {
 
+    fun getConversations(
+        unreadAtTop: Boolean,
+        filter: InboxFilter
+    ): RealmResults<Conversation>
+
+    fun getHiddenConversations(): RealmResults<Conversation>
+
     fun getConversations(unreadAtTop: Boolean, archived: Boolean = false): RealmResults<Conversation>
 
     fun getConversationsSnapshot(unreadAtTop: Boolean): List<Conversation>

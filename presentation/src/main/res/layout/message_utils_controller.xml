@@ -32,6 +32,14 @@
         android:orientation="vertical"
         android:paddingTop="16dp"
         android:paddingBottom="16dp">
+        <dev.octoshrimpy.quik.yolo.CardGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="4dp">
+
         <dev.octoshrimpy.quik.common.widget.QkTextView
             style="@style/PreferenceCategory"
             android:text="@string/deduplicate_messages_category" />
@@ -84,6 +92,8 @@
             app:icon="@drawable/ic_baseline_history_toggle_off_24"
             app:title="@string/settings_auto_delete"
             tools:summary="Never" />
+
+        </dev.octoshrimpy.quik.yolo.CardGroup>
 
     </LinearLayout>
 

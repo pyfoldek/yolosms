@@ -151,6 +151,7 @@ class WidgetAdapter(intent: Intent) : RemoteViewsService.RemoteViewsFactory {
 
         // Snippet
         val snippet = when {
+            prefs.discreet.get() || prefs.appLock.get() -> "•••  •••••  ••••"
             conversation.draft.isNotEmpty() -> context.getString(
                 R.string.main_sender_draft,
                 conversation.draft

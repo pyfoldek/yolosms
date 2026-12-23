@@ -41,15 +41,17 @@ import dev.octoshrimpy.quik.interactor.SyncMessages
 import dev.octoshrimpy.quik.listener.ContactAddedListener
 import dev.octoshrimpy.quik.manager.ChangelogManager
 import dev.octoshrimpy.quik.manager.PermissionManager
-import dev.octoshrimpy.quik.manager.RatingManager
+import dev.octoshrimpy.quik.manager.ShortcutManager
 import dev.octoshrimpy.quik.model.EmojiSyncNeeded
 import dev.octoshrimpy.quik.model.SyncLog
 import dev.octoshrimpy.quik.repository.ConversationRepository
 import dev.octoshrimpy.quik.repository.EmojiReactionRepository
+import dev.octoshrimpy.quik.repository.InboxFilter
 import dev.octoshrimpy.quik.repository.MessageRepository
 import dev.octoshrimpy.quik.repository.ScheduledMessageRepository
 import dev.octoshrimpy.quik.repository.SyncRepository
 import dev.octoshrimpy.quik.util.Preferences
+import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.schedulers.Schedulers
@@ -82,13 +84,21 @@ class MainViewModel @Inject constructor(
     private val externalNavigator: ExternalNavigator,
     private val permissionManager: PermissionManager,
     private val prefs: Preferences,
-    private val ratingManager: RatingManager,
     private val reactions: EmojiReactionRepository,
+    private val shortcutManager: ShortcutManager,
     private val syncContacts: SyncContacts,
     private val syncMessages: SyncMessages
 ) : QkViewModel<MainView, MainState>(
     MainState(page = Inbox(data = conversationRepo.getConversations(prefs.unreadAtTop.get())))
 ) {
+    private fun inbox(filter: InboxFilter = InboxFilter.ALL) =
+        Inbox(filter = filter, data = conversationRepo.getConversations(prefs.unreadAtTop.get(), filter))
+
+    private fun archived() =
+        Archived(data = conversationRepo.getConversations(prefs.unreadAtTop.get(), true))
+
+    private fun hidden() = Archived(hidden = true, data = conversationRepo.getHiddenConversations())
+
     private var lastArchivedThreadIds = listOf<Long>(0)
 
     init {
@@ -105,10 +115,6 @@ class MainViewModel @Inject constructor(
             .sample(16, TimeUnit.MILLISECONDS)
             .distinctUntilChanged()
             .subscribe { syncing -> newState { copy(syncing = syncing) } }
-
-        // Show the rating UI
-        disposables += ratingManager.shouldShowRating
-                .subscribe { show -> newState { copy(showRating = show) } }
 
         // Fetch scheduled messages and assign it to hasScheduledMessage
         disposables += scheduledMessageRepo.getScheduledMessages()
@@ -148,7 +154,6 @@ class MainViewModel @Inject constructor(
                     .subscribe { syncContacts.execute(Unit) }
         }
 
-        ratingManager.addSession()
         markAllSeen.execute(Unit)
     }
 
@@ -161,23 +166,26 @@ class MainViewModel @Inject constructor(
         }
 
 
-        // when unreadAtTop preference changes, reload the model view data to refresh view
-        prefs.unreadAtTop.asObservable()
-            .skip(1)
-            .debounce(400, TimeUnit.MILLISECONDS)
+        // reload the current list when its contents are decided differently
+        Observable.merge(
+            prefs.unreadAtTop.asObservable().skip(1).map { },
+            prefs.hiddenThreads.asObservable().skip(1).map { }
+        )
             .observeOn(AndroidSchedulers.mainThread())
-            .withLatestFrom(state) { _, state ->
-                if (state.page is Inbox)
-                    newState {
-                        copy(page = Inbox(data = conversationRepo.getConversations(prefs.unreadAtTop.get())))
-                    }
-                else if (state.page is Archived)
-                    newState {
-                        copy(page = Inbox(data = conversationRepo.getConversations(prefs.unreadAtTop.get(), true)))
-                    }
-            }
             .autoDisposable(view.scope())
-            .subscribe()
+            .subscribe {
+                newState {
+                    copy(page = when (val page = page) {
+                        is Inbox -> inbox(page.filter)
+                        is Archived -> if (page.hidden) hidden() else archived()
+                        else -> page
+                    })
+                }
+            }
+
+        view.filterIntent
+            .autoDisposable(view.scope())
+            .subscribe { filter -> newState { copy(page = inbox(filter)) } }
 
         // If the default SMS state changes, reflect it in the State
         view.activityResumedIntent
@@ -271,7 +279,7 @@ class MainViewModel @Inject constructor(
                 .map { query -> query.trim() }
                 .withLatestFrom(state) { query, state ->
                     if (query.isEmpty() && state.page is Searching) {
-                        newState { copy(page = Inbox(data = conversationRepo.getConversations(prefs.unreadAtTop.get()))) }
+                        newState { copy(page = inbox()) }
                     }
                     query
                 }
@@ -313,40 +321,21 @@ class MainViewModel @Inject constructor(
                         state.page is Inbox && state.page.selected > 0 -> view.clearSelection()
                         state.page is Archived && state.page.selected > 0 -> view.clearSelection()
 
-                        else -> newState { copy(drawerOpen = true) }
+                        state.page is Searching || state.page is Archived -> newState { copy(page = inbox()) }
+                        else -> Unit
                     }
                 }
                 .autoDisposable(view.scope())
                 .subscribe()
 
-        view.drawerToggledIntent
-            .doOnNext {
-                newState { copy(drawerOpen = it) }
-                view.drawerToggled(it)
-            }
-            .autoDisposable(view.scope())
-            .subscribe { open -> newState { copy(drawerOpen = open) } }
-
         view.navigationIntent
             .withLatestFrom(state) { drawerItem, state ->
-                newState { copy(drawerOpen = false) }
                 when (drawerItem) {
                     NavItem.BACK -> when {
-                        state.drawerOpen -> Unit
                         state.page is Searching -> view.clearSearch()
                         state.page is Inbox && state.page.selected > 0 -> view.clearSelection()
                         state.page is Archived && state.page.selected > 0 -> view.clearSelection()
-                        state.page !is Inbox -> {
-                            newState {
-                                copy(
-                                    page = Inbox(
-                                        data = conversationRepo.getConversations(
-                                            prefs.unreadAtTop.get()
-                                        )
-                                    )
-                                )
-                            }
-                        }
+                        state.page !is Inbox || state.page.filter != InboxFilter.ALL -> newState { copy(page = inbox()) }
 
                         else -> newState { copy(hasError = true) }
                     }
@@ -362,30 +351,11 @@ class MainViewModel @Inject constructor(
                 }
                 drawerItem
             }
-            .distinctUntilChanged()
             .doOnNext { drawerItem ->
                 when (drawerItem) {
-                    NavItem.INBOX -> newState {
-                        copy(
-                            page = Inbox(
-                                data = conversationRepo.getConversations(
-                                    prefs.unreadAtTop.get()
-                                )
-                            )
-                        )
-                    }
-
-                    NavItem.ARCHIVED -> newState {
-                        copy(
-                            page = Archived(
-                                data = conversationRepo.getConversations(
-                                    prefs.unreadAtTop.get(),
-                                    true
-                                )
-                            )
-                        )
-                    }
-
+                    NavItem.INBOX -> newState { copy(page = inbox()) }
+                    NavItem.ARCHIVED -> newState { copy(page = archived()) }
+                    NavItem.HIDDEN -> newState { copy(page = hidden()) }
                     else -> Unit
                 }
             }
@@ -494,16 +464,22 @@ class MainViewModel @Inject constructor(
             .autoDisposable(view.scope())
             .subscribe { conversation -> view.showRenameDialog(conversation.name) }
 
-        view.rateIntent
-                .autoDisposable(view.scope())
-                .subscribe {
-                    externalNavigator.showRating()
-                    ratingManager.rate()
-                }
+        view.optionsItemIntent
+            .filter { itemId -> itemId == R.id.discreet }
+            .autoDisposable(view.scope())
+            .subscribe { prefs.discreet.set(!prefs.discreet.get()) }
 
-        view.dismissRatingIntent
-                .autoDisposable(view.scope())
-                .subscribe { ratingManager.dismiss() }
+        view.optionsItemIntent
+            .filter { itemId -> itemId == R.id.hide || itemId == R.id.unhide }
+            .filter { itemId -> itemId == R.id.unhide || view.canHide() }
+            .withLatestFrom(view.conversationsSelectedIntent) { itemId, conversations ->
+                val ids = conversations.toList()
+                view.clearSelection()
+                prefs.setHidden(ids, itemId == R.id.hide)
+                shortcutManager.updateShortcuts()
+            }
+            .autoDisposable(view.scope())
+            .subscribe()
 
         view.conversationsSelectedIntent
                 .withLatestFrom(state) { selection, state ->

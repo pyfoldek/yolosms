@@ -19,7 +19,6 @@
   -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/contentView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -30,239 +29,373 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp">
+        android:paddingBottom="24dp">
 
         <dev.octoshrimpy.quik.common.widget.QkTextView
             style="@style/PreferenceCategory"
             android:text="@string/settings_category_appearance" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/theme"
+        <dev.octoshrimpy.quik.yolo.CardGroup
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:icon="@drawable/ic_color_lens_black_24dp"
-            app:title="@string/settings_theme_title"
-            app:widget="@layout/settings_theme_widget" />
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp">
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/night"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_invert_colors_black_24dp"
-            app:title="@string/settings_night_title"
-            tools:summary="Automatic" />
+            <dev.octoshrimpy.quik.yolo.PaletteStrip
+                android:id="@+id/palettes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="14dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="8dp" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/black"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
-            app:title="@string/settings_black_title"
-            app:widget="@layout/settings_switch_widget" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/theme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_color_lens_black_24dp"
+                app:title="@string/yolo_custom_color"
+                app:widget="@layout/settings_theme_widget" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/nightStart"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
-            app:title="@string/settings_night_start_title"
-            tools:summary="6:00PM" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/night"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_invert_colors_black_24dp"
+                app:title="@string/settings_night_title" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/nightEnd"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
-            app:title="@string/settings_night_end_title"
-            tools:summary="9:00AM" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/black"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:icon="@drawable/ic_invert_colors_black_24dp"
+                app:title="@string/settings_black_title"
+                app:widget="@layout/settings_switch_widget" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/textSize"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_format_size_black_24dp"
-            app:title="@string/settings_text_size_title" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/nightStart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:icon="@drawable/ic_schedule_black_24dp"
+                app:title="@string/settings_night_start_title" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/autoColor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_person_black_24dp"
-            app:title="@string/settings_automatic_colors_title"
-            app:widget="@layout/settings_switch_widget" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/nightEnd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:icon="@drawable/ic_schedule_black_24dp"
+                app:title="@string/settings_night_end_title" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/systemFont"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_title_black_24dp"
-            app:title="@string/settings_system_font_title"
-            app:widget="@layout/settings_switch_widget" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/textSize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_format_size_black_24dp"
+                app:title="@string/settings_text_size_title" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/showStt"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_speech_to_text_black"
-            app:title="@string/settings_system_show_stt_title"
-            app:widget="@layout/settings_switch_widget" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/corners"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/yolo_corners"
+                app:title="@string/yolo_corners" />
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="8dp"
-            android:background="?android:attr/divider" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/density"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/yolo_density"
+                app:title="@string/yolo_density" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/backdrop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/yolo_backdrop"
+                app:title="@string/yolo_backdrop" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/coloredBubbles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_message_black_24dp"
+                app:summary="@string/yolo_colored_bubbles_summary"
+                app:title="@string/yolo_colored_bubbles"
+                app:widget="@layout/settings_switch_widget" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/squareAvatars"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_people_black_24dp"
+                app:title="@string/yolo_square_avatars"
+                app:widget="@layout/settings_switch_widget" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/autoColor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_person_black_24dp"
+                app:title="@string/settings_automatic_colors_title"
+                app:widget="@layout/settings_switch_widget" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/systemFont"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_title_black_24dp"
+                app:title="@string/settings_system_font_title"
+                app:widget="@layout/settings_switch_widget" />
+
+        </dev.octoshrimpy.quik.yolo.CardGroup>
 
         <dev.octoshrimpy.quik.common.widget.QkTextView
             style="@style/PreferenceCategory"
-            android:text="@string/settings_category_general" />
+            android:text="@string/yolo_category_privacy" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/notifications"
+        <dev.octoshrimpy.quik.yolo.CardGroup
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:icon="@drawable/ic_notifications_black_24dp"
-            app:title="@string/settings_notifications_title" />
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp">
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/autoEmoji"
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/appLock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/yolo_lock"
+                app:summary="@string/yolo_app_lock_summary"
+                app:title="@string/yolo_app_lock"
+                app:widget="@layout/settings_switch_widget" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/appLockTimeout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:icon="@drawable/ic_av_timer_black_24dp"
+                app:title="@string/yolo_lock_timeout" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/discreet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/yolo_eye_off"
+                app:summary="@string/yolo_discreet_summary"
+                app:title="@string/yolo_discreet"
+                app:widget="@layout/settings_switch_widget" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/disableScreenshots"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_screenshot"
+                app:summary="@string/settings_diable_screenshots_summary"
+                app:title="@string/settings_disable_screenshots_title"
+                app:widget="@layout/settings_switch_widget" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/cleanLinks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/yolo_shield"
+                app:summary="@string/yolo_clean_links_summary"
+                app:title="@string/yolo_clean_links"
+                app:widget="@layout/settings_switch_widget" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/messsageLinkHandling"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/yolo_link"
+                app:title="@string/settings_mms_weblink_title" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/codeLifetime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_delete_white_24dp"
+                app:title="@string/yolo_code_lifetime" />
+
+        </dev.octoshrimpy.quik.yolo.CardGroup>
+
+        <dev.octoshrimpy.quik.common.widget.QkTextView
+            style="@style/PreferenceCategory"
+            android:text="@string/yolo_category_messages" />
+
+        <dev.octoshrimpy.quik.yolo.CardGroup
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="gone"
-            app:title="@string/settings_auto_emoji_title"
-            app:widget="@layout/settings_switch_widget" />
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp">
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/delayed"
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/notifications"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_notifications_black_24dp"
+                app:title="@string/settings_notifications_title" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/swipeActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_clear_all_black_24dp"
+                app:summary="@string/settings_swipe_actions_summary"
+                app:title="@string/settings_swipe_actions" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/unreadAtTop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_unreadattop_all_black_24dp"
+                app:summary="@string/settings_unread_at_top_summary"
+                app:title="@string/settings_unread_at_top_title"
+                app:widget="@layout/settings_switch_widget" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/delayed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_av_timer_black_24dp"
+                app:title="@string/settings_delayed_title" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/delivery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_check_white_24dp"
+                app:summary="@string/settings_delivery_summary"
+                app:title="@string/settings_delivery_title"
+                app:widget="@layout/settings_switch_widget" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/signature"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_short_text_black_24dp"
+                app:title="@string/settings_signature_title" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/autoEmoji"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:title="@string/settings_auto_emoji_title"
+                app:widget="@layout/settings_switch_widget" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/unicode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_translate_black_24dp"
+                app:summary="@string/settings_unicode_summary"
+                app:title="@string/settings_unicode_title"
+                app:widget="@layout/settings_switch_widget" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/mobileOnly"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_smartphone_black_24dp"
+                app:summary="@string/settings_mobile_summary"
+                app:title="@string/settings_mobile_title"
+                app:widget="@layout/settings_switch_widget" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/longAsMms"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_message_black_24dp"
+                app:summary="@string/settings_long_as_mms_summary"
+                app:title="@string/settings_long_as_mms_title"
+                app:widget="@layout/settings_switch_widget" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/mmsSize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_photo_size_select_actual_black_24dp"
+                app:title="@string/settings_mms_size_title" />
+
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/showStt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_speech_to_text_black"
+                app:title="@string/settings_system_show_stt_title"
+                app:widget="@layout/settings_switch_widget" />
+
+        </dev.octoshrimpy.quik.yolo.CardGroup>
+
+        <dev.octoshrimpy.quik.common.widget.QkTextView
+            style="@style/PreferenceCategory"
+            android:text="@string/yolo_category_tools" />
+
+        <dev.octoshrimpy.quik.yolo.CardGroup
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:icon="@drawable/ic_av_timer_black_24dp"
-            app:title="@string/settings_delayed_title"
-            tools:summary="No delay" />
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp">
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/swipeActions"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="visible"
-            app:icon="@drawable/ic_clear_all_black_24dp"
-            app:summary="@string/settings_swipe_actions_summary"
-            app:title="@string/settings_swipe_actions" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/scheduled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_event_black_24dp"
+                app:title="@string/drawer_scheduled" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/delivery"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_check_white_24dp"
-            app:summary="@string/settings_delivery_summary"
-            app:title="@string/settings_delivery_title"
-            app:widget="@layout/settings_switch_widget" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/blocking"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_block_white_24dp"
+                app:title="@string/blocking_title" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/unreadAtTop"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_unreadattop_all_black_24dp"
-            app:summary="@string/settings_unread_at_top_summary"
-            app:title="@string/settings_unread_at_top_title"
-            app:widget="@layout/settings_switch_widget" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/backup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_file_upload_black_24dp"
+                app:title="@string/backup_title" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/signature"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_short_text_black_24dp"
-            app:title="@string/settings_signature_title" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/messageUtils"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/delete_sweep"
+                app:title="@string/yolo_message_utils" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/unicode"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_translate_black_24dp"
-            app:summary="@string/settings_unicode_summary"
-            app:title="@string/settings_unicode_title"
-            app:widget="@layout/settings_switch_widget" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/sync"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_sync_black_24dp"
+                app:summary="@string/settings_sync_summary"
+                app:title="@string/settings_sync_title" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/mobileOnly"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_smartphone_black_24dp"
-            app:summary="@string/settings_mobile_summary"
-            app:title="@string/settings_mobile_title"
-            app:widget="@layout/settings_switch_widget" />
+            <ProgressBar
+                android:id="@+id/syncingProgress"
+                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="72dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                android:indeterminate="true" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/longAsMms"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_message_black_24dp"
-            app:summary="@string/settings_long_as_mms_summary"
-            app:title="@string/settings_long_as_mms_title"
-            app:widget="@layout/settings_switch_widget" />
+            <dev.octoshrimpy.quik.common.widget.PreferenceView
+                android:id="@+id/about"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_info_black_24dp"
+                app:title="@string/settings_about_title" />
 
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/mmsSize"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="visible"
-            app:icon="@drawable/ic_photo_size_select_actual_black_24dp"
-            app:title="@string/settings_mms_size_title"
-            tools:summary="100KB" />
-
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/messsageLinkHandling"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="visible"
-            app:icon="@android:drawable/stat_sys_warning"
-            app:title="@string/settings_mms_weblink_title"
-            tools:summary="100KB" />
-
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/disableScreenshots"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_screenshot"
-            app:summary="@string/settings_diable_screenshots_summary"
-            app:title="@string/settings_disable_screenshots_title"
-            app:widget="@layout/settings_switch_widget" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="8dp"
-            android:background="?android:attr/divider" />
-
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/sync"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_sync_black_24dp"
-            app:summary="@string/settings_sync_summary"
-            app:title="@string/settings_sync_title" />
-
-        <ProgressBar
-            android:id="@+id/syncingProgress"
-            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="72dp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginBottom="16dp"
-            android:indeterminate="true"
-            app:layout_constraintBottom_toBottomOf="parent" />
-
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/about"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_info_black_24dp"
-            app:title="@string/settings_about_title"
-            tools:summary="@string/settings_version" />
+        </dev.octoshrimpy.quik.yolo.CardGroup>
 
     </LinearLayout>
 

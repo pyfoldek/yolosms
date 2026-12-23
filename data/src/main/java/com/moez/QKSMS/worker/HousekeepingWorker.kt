@@ -26,7 +26,10 @@ import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
 import com.moez.QKSMS.manager.MediaRecorderManager
+import dev.octoshrimpy.quik.manager.PermissionManager
+import dev.octoshrimpy.quik.repository.MessageRepository
 import dev.octoshrimpy.quik.repository.ScheduledMessageRepository
+import dev.octoshrimpy.quik.util.Preferences
 import dev.octoshrimpy.quik.util.Constants
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -68,6 +71,10 @@ class HousekeepingWorker(appContext: Context, workerParams: WorkerParameters)
 
     @Inject lateinit var scheduledMessageRepository: ScheduledMessageRepository
 
+    @Inject lateinit var messageRepository: MessageRepository
+    @Inject lateinit var prefs: Preferences
+    @Inject lateinit var permissionManager: PermissionManager
+
     override fun doWork(): Result {
         val twoHoursAgo = (System.currentTimeMillis() - (2 * 60 * 60 * 1000))
 
@@ -78,6 +85,11 @@ class HousekeepingWorker(appContext: Context, workerParams: WorkerParameters)
         removeSavedMessagesTexts(twoHoursAgo)
 
         removeOrphanedComposeDelayCancelledAttachments(twoHoursAgo)
+
+        val codeLifetime = prefs.codeLifetime.get()
+        if (codeLifetime > 0 && permissionManager.isDefaultSms()) {
+            messageRepository.deleteOldCodes(codeLifetime)
+        }
 
         return Result.success()
     }

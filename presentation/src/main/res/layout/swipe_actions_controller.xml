@@ -30,6 +30,14 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <dev.octoshrimpy.quik.yolo.CardGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="4dp">
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/right"
             android:layout_width="match_parent"
@@ -146,11 +154,6 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="?android:attr/divider" />
-
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/left"
             android:layout_width="match_parent"
@@ -266,6 +269,8 @@
                 app:layout_constraintTop_toBottomOf="@id/leftTitleRect" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </dev.octoshrimpy.quik.yolo.CardGroup>
 
     </LinearLayout>
 

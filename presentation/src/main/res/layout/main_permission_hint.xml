@@ -21,7 +21,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:background="@drawable/card_static">
 
     <dev.octoshrimpy.quik.common.widget.QkTextView
         android:id="@+id/snackbarTitle"
@@ -29,7 +30,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:paddingTop="16dp"
-        android:textColor="?android:attr/textColorPrimary"
+        android:textColor="?attr/yoloOnPrimaryContainer"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/snackbarMessage"
         app:layout_constraintEnd_toStartOf="@id/snackbarDismiss"
@@ -44,7 +45,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:paddingBottom="16dp"
-        android:textColor="?android:attr/textColorSecondary"
+        android:textColor="?attr/yoloOnPrimaryContainer"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/snackbarDismiss"
         app:layout_constraintHorizontal_bias="0"
@@ -59,8 +60,7 @@
         android:background="?attr/selectableItemBackground"
         android:padding="16dp"
         android:text="@string/main_permission_dismiss"
-        android:textAllCaps="true"
-        android:textColor="?android:attr/textColorSecondary"
+        android:textColor="?attr/yoloOnPrimaryContainer"
         android:textStyle="bold"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@id/snackbarMessage"
@@ -76,13 +76,11 @@
         android:layout_marginEnd="8dp"
         android:background="?attr/selectableItemBackground"
         android:padding="16dp"
-        android:textAllCaps="true"
-        android:textColor="@color/tools_theme"
+        android:textColor="?attr/yoloOnPrimaryContainer"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@id/snackbarMessage"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/snackbarTitle"
-        app:textColor="theme"
         app:textSize="secondary"
         tools:text="Change" />
 

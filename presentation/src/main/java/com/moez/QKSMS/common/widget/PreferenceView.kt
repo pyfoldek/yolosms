@@ -18,6 +18,9 @@
  */
 package dev.octoshrimpy.quik.common.widget
 
+import android.view.ViewGroup
+import androidx.core.view.children
+import dev.octoshrimpy.quik.common.util.extensions.dpToPx
 import android.content.Context
 import android.util.AttributeSet
 import android.view.Gravity
@@ -80,8 +83,9 @@ class PreferenceView @JvmOverloads constructor(
         setBackgroundResource(context.resolveThemeAttribute(R.attr.selectableItemBackground))
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
+        minimumHeight = 64.dpToPx(context)
 
-        layout.icon.imageTintList = context.resolveThemeColorStateList(android.R.attr.textColorSecondary)
+        layout.icon.imageTintList = context.resolveThemeColorStateList(R.attr.yoloOnPrimaryContainer)
 
         context.obtainStyledAttributes(attrs, R.styleable.PreferenceView).run {
             title = getString(R.styleable.PreferenceView_title)
@@ -102,4 +106,13 @@ class PreferenceView @JvmOverloads constructor(
         }
     }
 
+}
+
+/** All preference rows below this view, however deep they are grouped */
+fun ViewGroup.preferenceViews(): List<PreferenceView> = children.toList().flatMap { child ->
+    when (child) {
+        is PreferenceView -> listOf(child)
+        is ViewGroup -> child.preferenceViews()
+        else -> emptyList()
+    }
 }

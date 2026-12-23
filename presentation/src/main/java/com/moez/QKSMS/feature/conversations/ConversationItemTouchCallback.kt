@@ -18,6 +18,7 @@
  */
 package dev.octoshrimpy.quik.feature.conversations
 
+import dev.octoshrimpy.quik.yolo.YoloShapes
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -43,7 +44,7 @@ import kotlin.math.min
 class ConversationItemTouchCallback @Inject constructor(
     colors: Colors,
     disposables: CompositeDisposable,
-    prefs: Preferences,
+    private val prefs: Preferences,
     private val context: Context
 ) : ItemTouchHelper.SimpleCallback(0, 0) {
 
@@ -54,7 +55,7 @@ class ConversationItemTouchCallback @Inject constructor(
      */
     var adapter: RecyclerView.Adapter<*>? = null
 
-    private val backgroundPaint = Paint()
+    private val backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var rightAction = 0
     private var swipeRightIcon: Bitmap? = null
     private var leftAction = 0
@@ -101,10 +102,13 @@ class ConversationItemTouchCallback @Inject constructor(
     ) {
         if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE) {
             val itemView = viewHolder.itemView
+            val radius = YoloShapes.radius(context, prefs)
 
             if (dX > 0) {
-                c.drawRect(itemView.left.toFloat(), itemView.top.toFloat(),
-                        dX, itemView.bottom.toFloat(), backgroundPaint)
+                // reaches under the card, so its rounded edge never shows a gap
+                c.drawRoundRect(itemView.left.toFloat(), itemView.top.toFloat(),
+                        min(itemView.left + dX + 2 * radius, itemView.right.toFloat()),
+                        itemView.bottom.toFloat(), radius, radius, backgroundPaint)
 
                 swipeRightIcon?.let { icon ->
                     val availablePx = dX.toInt() - iconLength
@@ -116,8 +120,9 @@ class ConversationItemTouchCallback @Inject constructor(
                     }
                 }
             } else if (dX < 0) {
-                c.drawRect(itemView.right.toFloat() + dX, itemView.top.toFloat(),
-                        itemView.right.toFloat(), itemView.bottom.toFloat(), backgroundPaint)
+                c.drawRoundRect(max(itemView.right + dX - 2 * radius, itemView.left.toFloat()),
+                        itemView.top.toFloat(), itemView.right.toFloat(), itemView.bottom.toFloat(),
+                        radius, radius, backgroundPaint)
 
                 swipeLeftIcon?.let { icon ->
                     val availablePx = -dX.toInt() - iconLength

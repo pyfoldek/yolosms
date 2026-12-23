@@ -62,15 +62,16 @@
         <item name="android:gravity">start|center_vertical</item>
         <item name="android:maxLines">1</item>
         <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textStyle">bold</item>
         <item name="textSize">toolbar</item>
     </style>
 
     <style name="PreferenceCategory">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginBottom">16dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
         <item name="android:layout_marginEnd">24dp</item>
-        <item name="android:layout_marginStart">72dp</item>
+        <item name="android:layout_marginStart">24dp</item>
         <item name="android:layout_marginTop">16dp</item>
         <item name="android:textStyle">bold</item>
         <item name="textColor">theme</item>
@@ -102,29 +103,47 @@
         <item name="textSize">primary</item>
     </style>
 
-    <style name="DrawerRow">
-        <item name="android:layout_height">48dp</item>
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:background">?attr/selectableItemBackground</item>
-        <item name="android:gravity">center_vertical</item>
+    <style name="NavItem">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="NavIcon">
+        <item name="android:layout_width">64dp</item>
+        <item name="android:layout_height">34dp</item>
+        <item name="android:background">@drawable/nav_item_background</item>
+        <item name="android:duplicateParentState">true</item>
+        <item name="android:padding">5dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="tint">@color/nav_item</item>
+    </style>
+
+    <style name="NavLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">?attr/yoloOnSurfaceVariant</item>
+        <item name="android:textStyle">bold</item>
+        <item name="textSize">tertiary</item>
+    </style>
+
+    <style name="FilterChip">
+        <item name="android:background">@drawable/filter_chip</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:minHeight">38dp</item>
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
-    </style>
-
-    <style name="DrawerText">
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_weight">1</item>
-        <item name="android:lines">1</item>
-        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textColor">@color/nav_item</item>
         <item name="android:textStyle">bold</item>
         <item name="textSize">secondary</item>
-    </style>
-
-    <style name="DrawerIcon">
-        <item name="android:layout_height">24dp</item>
-        <item name="android:layout_width">24dp</item>
-        <item name="android:layout_marginEnd">32dp</item>
     </style>
 
 </resources>

@@ -73,6 +73,8 @@ class ShortcutManagerImpl @Inject constructor(
     override fun getOrCreateShortcut(threadId: Long): ShortcutInfoCompat? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N_MR1) return null
 
+        if (prefs.isHidden(threadId)) return null
+
         val conv = conversationRepo.getConversation(threadId) ?: return null
         val sc = createShortcutForConversation(conv)
         pushShortcut(sc, conv)

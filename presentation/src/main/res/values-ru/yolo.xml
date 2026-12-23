@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yolo_nav_chats">Чаты</string>
+    <string name="yolo_nav_archive">Архив</string>
+    <string name="yolo_nav_hidden">Скрытые</string>
+    <string name="yolo_nav_settings">Настройки</string>
+    <string name="yolo_search">Поиск</string>
+    <string name="yolo_hide_chat">Скрыть чат</string>
+    <string name="yolo_unhide_chat">Вернуть в общий список</string>
+    <string name="yolo_hidden_empty">Здесь живут скрытые чаты. Зажмите чат и нажмите на замок, чтобы спрятать его сюда.</string>
+    <string name="yolo_need_screen_lock">Сначала включите блокировку экрана на устройстве</string>
+    <string name="yolo_vault_locked">Скрытые чаты заблокированы</string>
+    <string name="yolo_app_locked">YoloSMS заблокирован</string>
+    <string name="yolo_unlock">Разблокировать</string>
+    <string name="yolo_code_copied">Код скопирован</string>
+    <string name="yolo_copy_code">Скопировать код</string>
+    <string name="yolo_link_cleaned">Метки слежки из ссылки убраны.</string>
+    <string name="yolo_custom_color">Свой цвет</string>
+    <string name="yolo_corners">Скругления</string>
+    <string name="yolo_density">Плотность списка</string>
+    <string name="yolo_backdrop">Фон чата</string>
+    <string name="yolo_colored_bubbles">Цветные пузыри</string>
+    <string name="yolo_colored_bubbles_summary">Входящие красятся в цвет контакта</string>
+    <string name="yolo_square_avatars">Квадратные аватарки</string>
+    <string name="yolo_category_privacy">Приватность</string>
+    <string name="yolo_category_messages">Сообщения</string>
+    <string name="yolo_category_tools">Инструменты</string>
+    <string name="yolo_app_lock">Блокировка приложения</string>
+    <string name="yolo_app_lock_summary">Отпечаток, лицо или PIN устройства</string>
+    <string name="yolo_lock_timeout">Блокировать через</string>
+    <string name="yolo_discreet">Режим «от чужих глаз»</string>
+    <string name="yolo_discreet_summary">Прячет тексты в списке чатов и виджете</string>
+    <string name="yolo_clean_links">Чистить ссылки</string>
+    <string name="yolo_clean_links_summary">Убирает метки слежки перед открытием</string>
+    <string name="yolo_code_lifetime">Удалять одноразовые коды</string>
+    <string name="yolo_no_app">Нет приложения, которое откроет эту ссылку</string>
+    <string name="yolo_message_utils">Уборка сообщений</string>
+
+    <string-array name="yolo_filters">
+        <item>Все</item>
+        <item>Непрочитанные</item>
+        <item>Люди</item>
+        <item>Сервисы</item>
+        <item>Коды</item>
+    </string-array>
+
+    <string-array name="yolo_corners">
+        <item>Небольшие</item>
+        <item>Большие</item>
+        <item>Очень большие</item>
+    </string-array>
+
+    <string-array name="yolo_densities">
+        <item>Компактная</item>
+        <item>Обычная</item>
+        <item>Просторная</item>
+    </string-array>
+
+    <string-array name="yolo_backdrops">
+        <item>Однотонный</item>
+        <item>Градиент</item>
+        <item>Точки</item>
+    </string-array>
+
+    <string-array name="yolo_lock_timeouts">
+        <item>Сразу</item>
+        <item>1 минуту</item>
+        <item>5 минут</item>
+        <item>15 минут</item>
+    </string-array>
+
+    <string-array name="yolo_code_lifetimes">
+        <item>Никогда</item>
+        <item>Через день</item>
+        <item>Через неделю</item>
+        <item>Через месяц</item>
+    </string-array>
+
+    <string-array name="yolo_link_risks">
+        <item>В адресе похожие буквы из разных алфавитов: сайт может притворяться другим.</item>
+        <item>Вместо имени сайта указан голый IP-адрес.</item>
+        <item>Перед настоящим именем сайта спрятан логин.</item>
+        <item>Сокращённая ссылка: настоящего адреса не видно.</item>
+        <item>Соединение не шифруется.</item>
+    </string-array>
+
+    <string-array name="yolo_palettes">
+        <item>Системная</item>
+        <item>Фиолетовая</item>
+        <item>Синяя</item>
+        <item>Голубая</item>
+        <item>Бирюзовая</item>
+        <item>Зелёная</item>
+        <item>Лаймовая</item>
+        <item>Янтарная</item>
+        <item>Оранжевая</item>
+        <item>Красная</item>
+        <item>Розовая</item>
+        <item>Монохром</item>
+    </string-array>
+
+</resources>

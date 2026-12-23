@@ -38,6 +38,7 @@
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
@@ -106,6 +107,10 @@
         </activity>
         <activity android:name=".feature.messageutils.MessageUtilsActivity" />
         <activity android:name=".feature.settings.SettingsActivity" />
+        <activity
+            android:name=".yolo.UnlockActivity"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop" />
         <activity android:name=".feature.settings.about.AboutActivity" />
         <activity
             android:name=".feature.gallery.GalleryActivity"
@@ -162,6 +167,7 @@
         <receiver android:name=".receiver.SendScheduledMessageReceiver" />
         <receiver android:name=".receiver.SendDelayedMessageReceiver" />
         <receiver android:name=".receiver.DeleteMessagesReceiver" />
+        <receiver android:name=".yolo.CopyCodeReceiver" />
         <receiver android:name=".receiver.BlockThreadReceiver" />
         <receiver android:name=".receiver.MessageMarkReceiver" />
         <receiver

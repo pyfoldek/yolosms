@@ -18,6 +18,7 @@
  */
 package dev.octoshrimpy.quik.feature.notificationprefs
 
+import dev.octoshrimpy.quik.common.widget.preferenceViews
 import android.app.Activity
 import android.content.Intent
 import android.media.RingtoneManager
@@ -83,9 +84,7 @@ class NotificationPrefsActivity : QkThemedActivity(), NotificationPrefsView {
         actionsDialog.adapter.setData(R.array.notification_actions)
 
         // Listen to clicks for all of the preferences
-        (0 until binding.preferences.childCount)
-                .map { index -> binding.preferences.getChildAt(index) }
-                .mapNotNull { view -> view as? PreferenceView }
+        binding.preferences.preferenceViews()
                 .map { preference -> preference.clicks().map { preference } }
                 .let { Observable.merge(it) }
                 .autoDisposable(scope())

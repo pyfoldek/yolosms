@@ -18,6 +18,9 @@
  */
 package dev.octoshrimpy.quik.feature.compose
 
+import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
+import dev.octoshrimpy.quik.util.OtpParser
+import dev.octoshrimpy.quik.yolo.copyCode
 import android.animation.ObjectAnimator
 import android.content.Context
 import android.graphics.Typeface
@@ -287,6 +290,11 @@ class MessagesAdapter @Inject constructor(
             reactionText = binding.reactionText
             status = binding.status
 
+            val code = OtpParser.find(message.getText(false))
+            binding.copyCode.setVisible(code != null)
+            binding.copyCode.text = code
+            binding.copyCode.setOnClickListener { code?.let { copyCode(context, it) } }
+
             // Bind the avatar and bubble colour
             binding.avatar.apply {
                 setRecipient(contactCache[message.address])
@@ -294,13 +302,17 @@ class MessagesAdapter @Inject constructor(
             }
 
             body.apply {
-                setTextColor(theme.textPrimary)
-                setBackgroundTint(theme.theme)
-                highlightColor = R.attr.bubbleColor.withAlpha(0x5d)
+                val view = holder.itemView.context
+                val colored = prefs.coloredBubbles.get()
+                setTextColor(if (colored) theme.textPrimary else view.resolveThemeColor(R.attr.yoloOnSurface))
+                setLinkTextColor(if (colored) theme.textPrimary else view.resolveThemeColor(R.attr.yoloPrimary))
+                setBackgroundTint(if (colored) theme.theme else view.resolveThemeColor(R.attr.yoloCardHigh))
+                highlightColor = view.resolveThemeColor(R.attr.yoloPrimary).withAlpha(0x5d)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    textSelectHandle?.setTint(R.attr.bubbleColor.withAlpha(0x7d))
-                    textSelectHandleLeft?.setTint(R.attr.bubbleColor.withAlpha(0x7d))
-                    textSelectHandleRight?.setTint(R.attr.bubbleColor.withAlpha(0x7d))
+                    val handle = view.resolveThemeColor(R.attr.yoloPrimary)
+                    textSelectHandle?.setTint(handle)
+                    textSelectHandleLeft?.setTint(handle)
+                    textSelectHandleRight?.setTint(handle)
                 }
             }
         }

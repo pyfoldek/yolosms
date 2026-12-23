@@ -39,16 +39,13 @@ import dev.octoshrimpy.quik.common.util.FileLoggingTree
 import dev.octoshrimpy.quik.injection.AppComponentManager
 import dev.octoshrimpy.quik.injection.appComponent
 import dev.octoshrimpy.quik.interactor.SpeakThreads
-import dev.octoshrimpy.quik.manager.ReferralManager
+import dev.octoshrimpy.quik.yolo.AppLock
 import dev.octoshrimpy.quik.migration.QkMigration
 import dev.octoshrimpy.quik.migration.QkRealmMigration
 import dev.octoshrimpy.quik.util.NightModeManager
 import dev.octoshrimpy.quik.worker.HousekeepingWorker
 import io.realm.Realm
 import io.realm.RealmConfiguration
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -74,7 +71,7 @@ class QKApplication : Application(), HasActivityInjector, HasBroadcastReceiverIn
     @Inject
     lateinit var realmMigration: QkRealmMigration
     @Inject
-    lateinit var referralManager: ReferralManager
+    lateinit var appLock: AppLock
     @Inject
     lateinit var workerFactory: WorkerFactory
 
@@ -96,9 +93,7 @@ class QKApplication : Application(), HasActivityInjector, HasBroadcastReceiverIn
 
         qkMigration.performMigration()
 
-        GlobalScope.launch(Dispatchers.IO) {
-            referralManager.trackReferrer()
-        }
+        registerActivityLifecycleCallbacks(appLock)
 
         nightModeManager.updateCurrentTheme()
 

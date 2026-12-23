@@ -18,6 +18,9 @@
  */
 package dev.octoshrimpy.quik.feature.compose
 
+import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
+import dev.octoshrimpy.quik.util.LinkCleaner
+import dev.octoshrimpy.quik.yolo.ChatBackdrop
 import android.Manifest
 import android.animation.LayoutTransition
 import android.app.Activity
@@ -221,6 +224,13 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
         setContentView(binding.root)
         showBackButton(true)
         viewModel.bindView(this)
+
+        binding.contentView.background = ChatBackdrop(
+            prefs.backdrop.get(),
+            resolveThemeColor(R.attr.yoloSurface),
+            resolveThemeColor(R.attr.yoloPrimaryContainer),
+            resources.displayMetrics.density
+        )
 
         binding.contentView.layoutTransition = LayoutTransition().apply {
             disableTransitionType(LayoutTransition.CHANGING)
@@ -443,6 +453,7 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
         }
 
         threadId.onNext(state.threadId)
+        appLock.showsThread(this, state.threadId)
 
         title = when {
             state.selectedMessages > 0 -> getString(R.string.compose_title_selected, state.selectedMessages)
@@ -596,19 +607,25 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     }
 
     override fun showMessageLinkAskDialog(uri: Uri) {
+        val original = uri.toString()
+        val url = if (prefs.cleanLinks.get()) LinkCleaner.clean(original) else original
+        val riskNames = resources.getStringArray(R.array.yolo_link_risks)
+        val message = buildString {
+            append(getString(R.string.messageLinkHandling_dialog_body, url))
+            if (url != original) append("\n\n").append(getString(R.string.yolo_link_cleaned))
+            LinkCleaner.risks(url).forEach { append("\n\n⚠ ").append(riskNames[it.ordinal]) }
+        }
         AlertDialog.Builder(this)
             .setTitle(R.string.messageLinkHandling_dialog_title)
-            .setMessage(getString(R.string.messageLinkHandling_dialog_body, uri.toString()))
-            .setPositiveButton(
-                R.string.messageLinkHandling_dialog_positive
-            ) { _, _ ->
-                ContextCompat.startActivity(
-                    this,
-                    Intent(Intent.ACTION_VIEW).setData(uri),
-                    null
-                )
+            .setMessage(message)
+            .setPositiveButton(R.string.messageLinkHandling_dialog_positive) { _, _ ->
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                } catch (e: ActivityNotFoundException) {
+                    makeToast(R.string.yolo_no_app)
+                }
             }
-            .setNegativeButton(R.string.messageLinkHandling_dialog_negative) { _, _ -> { } }
+            .setNegativeButton(R.string.messageLinkHandling_dialog_negative, null)
             .show()
     }
 

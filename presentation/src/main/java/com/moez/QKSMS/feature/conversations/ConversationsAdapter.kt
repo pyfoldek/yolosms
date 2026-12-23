@@ -18,6 +18,10 @@
  */
 package dev.octoshrimpy.quik.feature.conversations
 
+import androidx.core.view.updateLayoutParams
+import dev.octoshrimpy.quik.common.util.extensions.dpToPx
+import dev.octoshrimpy.quik.util.Preferences
+import dev.octoshrimpy.quik.yolo.YoloShapes
 import android.content.Context
 import android.graphics.Typeface
 import android.view.LayoutInflater
@@ -29,26 +33,31 @@ import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.Navigator
 import dev.octoshrimpy.quik.common.base.QkBindingViewHolder
 import dev.octoshrimpy.quik.common.base.QkRealmAdapter
-import dev.octoshrimpy.quik.common.util.Colors
 import dev.octoshrimpy.quik.common.util.DateFormatter
 import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
 import dev.octoshrimpy.quik.common.util.extensions.setTint
 import dev.octoshrimpy.quik.databinding.ConversationListItemBinding
 import dev.octoshrimpy.quik.model.Conversation
-import dev.octoshrimpy.quik.util.PhoneNumberUtils
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 class ConversationsAdapter @Inject constructor(
-    private val colors: Colors,
     private val context: Context,
     private val dateFormatter: DateFormatter,
     private val navigator: Navigator,
-    private val phoneNumberUtils: PhoneNumberUtils
+    private val prefs: Preferences
 ) : QkRealmAdapter<Conversation, QkBindingViewHolder<ConversationListItemBinding>>() {
     private val disposables = CompositeDisposable()
 
     var hasScheduledConversation: Set<Long> = emptySet()
+        set(value) {
+            if (field == value) return
+            field = value
+            notifyDataSetChanged()
+        }
+
+    /** Hides message texts from people looking over the shoulder */
+    var discreet: Boolean = prefs.discreet.get()
         set(value) {
             if (field == value) return
             field = value
@@ -64,6 +73,20 @@ class ConversationsAdapter @Inject constructor(
         val layoutInflater = LayoutInflater.from(parent.context)
         val binding = ConversationListItemBinding.inflate(layoutInflater, parent, false)
 
+        val density = prefs.density.get()
+        binding.root.background = YoloShapes.card(parent.context, prefs)
+        binding.root.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            val gap = intArrayOf(1, 2, 4)[density].dpToPx(parent.context)
+            setMargins(8.dpToPx(parent.context), gap, 8.dpToPx(parent.context), gap)
+        }
+        val padding = intArrayOf(8, 11, 15)[density].dpToPx(parent.context)
+        binding.root.setPaddingRelative(12.dpToPx(parent.context), padding, 16.dpToPx(parent.context), padding)
+        binding.avatars.updateLayoutParams {
+            width = intArrayOf(46, 54, 62)[density].dpToPx(parent.context)
+            height = width
+        }
+        binding.unread.setTint(parent.context.resolveThemeColor(R.attr.yoloPrimary))
+
         if (viewType == 1) {
             val textColorPrimary = parent.context.resolveThemeColor(android.R.attr.textColorPrimary)
 
@@ -71,7 +94,7 @@ class ConversationsAdapter @Inject constructor(
 
             binding.snippet.setTypeface(binding.snippet.typeface, Typeface.BOLD)
             binding.snippet.setTextColor(textColorPrimary)
-            binding.snippet.maxLines = 5
+            binding.snippet.maxLines = 2
 
             binding.unread.isVisible = true
 
@@ -100,16 +123,6 @@ class ConversationsAdapter @Inject constructor(
         val conversation = getItem(position) ?: return
         val binding = holder.binding
 
-        // If the last message wasn't incoming, then the colour doesn't really matter anyway
-        val lastMessage = conversation.lastMessage
-        val recipient = when {
-            conversation.recipients.size == 1 || lastMessage == null -> conversation.recipients.firstOrNull()
-            else -> conversation.recipients.find { recipient ->
-                phoneNumberUtils.compare(recipient.address, lastMessage.address)
-            }
-        }
-        val theme = colors.theme(recipient).theme
-
         holder.itemView.isActivated = isSelected(conversation.id)
 
         binding.avatars.recipients = conversation.recipients
@@ -119,18 +132,18 @@ class ConversationsAdapter @Inject constructor(
         }
         binding.date.text = conversation.date.takeIf { it > 0 }?.let(dateFormatter::getConversationTimestamp)
         binding.snippet.text = when {
+            discreet -> "•••  •••••  ••••"
             conversation.draft.isNotEmpty() -> context.getString(R.string.main_sender_draft, conversation.draft)
             conversation.me -> context.getString(R.string.main_sender_you, conversation.snippet)
             else -> conversation.snippet
         }
 
         // Make the preview in italics if draft
-        if (conversation.draft.isNotEmpty()) binding.snippet.setTypeface(null, Typeface.ITALIC)
+        if (conversation.draft.isNotEmpty() && !discreet) binding.snippet.setTypeface(null, Typeface.ITALIC)
 
         binding.scheduled.isVisible = conversation.id in hasScheduledConversation
 
         binding.pinned.isVisible = conversation.pinned
-        binding.unread.setTint(theme)
     }
 
     override fun getItemId(position: Int): Long {

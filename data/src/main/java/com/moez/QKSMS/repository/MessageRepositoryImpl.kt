@@ -18,6 +18,7 @@
  */
 package dev.octoshrimpy.quik.repository
 
+import dev.octoshrimpy.quik.util.OtpParser
 import com.moez.QKSMS.manager.QkTransaction
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -1026,6 +1027,19 @@ open class MessageRepositoryImpl @Inject constructor(
             uris.forEach {
                 uri -> context.contentResolver.delete(uri, null, null)
             }
+        }
+
+    override fun deleteOldCodes(maxAgeDays: Int) =
+        Realm.getDefaultInstance().use { realm ->
+            val ids = realm.where(Message::class.java)
+                .lessThan("date", now() - TimeUnit.DAYS.toMillis(maxAgeDays.toLong()))
+                .equalTo("locked", false)
+                .findAll()
+                .filter { !it.isMe() && OtpParser.find(it.getText()) != null }
+                .map { it.id }
+
+            // Goes through the usual path, so that the conversations' last messages stay correct
+            if (ids.isNotEmpty()) deleteMessages(ids)
         }
 
     override fun deduplicateMessages(): Flowable<MessageRepository.DeduplicationResult> =

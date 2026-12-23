@@ -103,6 +103,9 @@ interface MessageRepository {
 
     fun deleteOldMessages(maxAgeDays: Int)
 
+    /** Deletes received one-time codes older than the given number of days */
+    fun deleteOldCodes(maxAgeDays: Int)
+
     fun deduplicateMessages(): Flowable<DeduplicationResult>
 
     fun markAsSendingNow(messageId: Long)

@@ -33,6 +33,14 @@
         android:paddingTop="16dp"
         android:paddingBottom="16dp">
 
+        <dev.octoshrimpy.quik.yolo.CardGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="4dp">
+
         <dev.octoshrimpy.quik.common.widget.PreferenceView
             android:id="@+id/blockingManager"
             android:layout_width="match_parent"
@@ -65,6 +73,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:title="@string/blocked_messages_title" />
+
+        </dev.octoshrimpy.quik.yolo.CardGroup>
 
     </LinearLayout>
 

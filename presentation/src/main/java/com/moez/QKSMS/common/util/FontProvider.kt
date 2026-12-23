@@ -27,12 +27,17 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class FontProvider @Inject constructor(context: Context) {
+class FontProvider @Inject constructor(private val context: Context) {
 
     private var lato: Typeface? = null
     private val pendingCallbacks = ArrayList<(Typeface) -> Unit>()
 
-    init {
+    private var requested = false
+
+    /** The font comes from Google Play services, so only ask for it once it is really wanted */
+    private fun request() {
+        if (requested) return
+        requested = true
         ResourcesCompat.getFont(context, R.font.lato, object : ResourcesCompat.FontCallback() {
             override fun onFontRetrievalFailed(reason: Int) {
                 Timber.w("Font retrieval failed: $reason")
@@ -48,6 +53,7 @@ class FontProvider @Inject constructor(context: Context) {
     }
 
     fun getLato(callback: (Typeface) -> Unit) {
+        request()
         lato?.run(callback) ?: pendingCallbacks.add(callback)
     }
 

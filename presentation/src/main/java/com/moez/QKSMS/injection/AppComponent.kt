@@ -18,6 +18,9 @@
  */
 package dev.octoshrimpy.quik.injection
 
+import dev.octoshrimpy.quik.yolo.CardGroup
+import dev.octoshrimpy.quik.yolo.PaletteStrip
+import dev.octoshrimpy.quik.yolo.UnlockActivity
 import dagger.Component
 import dagger.android.support.AndroidSupportInjectionModule
 import dev.octoshrimpy.quik.common.QKApplication
@@ -83,6 +86,9 @@ interface AppComponent {
      */
     fun inject(service: QkChooserTargetService)
 
+    fun inject(activity: UnlockActivity)
+    fun inject(view: CardGroup)
+    fun inject(view: PaletteStrip)
     fun inject(view: AvatarView)
     fun inject(view: DetailedChipView)
     fun inject(view: PagerTitleView)

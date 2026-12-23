@@ -38,6 +38,7 @@ import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
+import dev.octoshrimpy.quik.util.Preferences
 import io.realm.Case
 import io.realm.Realm
 import io.realm.RealmQuery
@@ -51,8 +52,15 @@ class ConversationRepositoryImpl @Inject constructor(
     private val conversationFilter: ConversationFilter,
     private val cursorToConversation: CursorToConversation,
     private val cursorToRecipient: CursorToRecipient,
-    private val phoneNumberUtils: PhoneNumberUtils
+    private val phoneNumberUtils: PhoneNumberUtils,
+    private val prefs: Preferences
 ) : ConversationRepository {
+    /** Hidden chats only ever show up in their own list */
+    private fun RealmQuery<Conversation>.withoutHidden(): RealmQuery<Conversation> {
+        prefs.hiddenThreads.get().mapNotNull { it.toLongOrNull() }.forEach { notEqualTo("id", it) }
+        return this
+    }
+
     private fun getConversationsBase(
         realm: Realm,
         unreadAtTop: Boolean,
@@ -69,6 +77,7 @@ class ConversationRepositoryImpl @Inject constructor(
         return realm
             .where(Conversation::class.java)
             .notEqualTo("id", 0L)
+            .withoutHidden()
             .equalTo("archived", archived)
             .equalTo("blocked", false)
             .isNotEmpty("recipients")
@@ -85,6 +94,37 @@ class ConversationRepositoryImpl @Inject constructor(
         archived: Boolean
     ): RealmResults<Conversation> =
         getConversationsBase(Realm.getDefaultInstance(), unreadAtTop, archived)
+            .findAllAsync()
+
+    override fun getConversations(
+        unreadAtTop: Boolean,
+        filter: InboxFilter
+    ): RealmResults<Conversation> {
+        val query = getConversationsBase(Realm.getDefaultInstance(), unreadAtTop, false)
+        when (filter) {
+            InboxFilter.ALL -> Unit
+            InboxFilter.UNREAD -> query.equalTo("lastMessage.read", false)
+            InboxFilter.PEOPLE -> query.isNotNull("recipients.contact")
+            InboxFilter.SERVICES -> query.isNull("recipients.contact")
+            InboxFilter.CODES -> {
+                // Realm ignores case for Latin letters only, so Cyrillic words are listed twice
+                query.beginGroup()
+                listOf("код", "Код", "КОД", "парол", "Парол", "code", "otp", "passcode", "password")
+                    .forEachIndexed { index, word ->
+                        if (index > 0) query.or()
+                        query.contains("lastMessage.body", word, Case.INSENSITIVE)
+                    }
+                query.endGroup()
+            }
+        }
+        return query.findAllAsync()
+    }
+
+    override fun getHiddenConversations(): RealmResults<Conversation> =
+        Realm.getDefaultInstance()
+            .where(Conversation::class.java)
+            .anyOf("id", prefs.hiddenThreads.get().mapNotNull { it.toLongOrNull() }.toLongArray())
+            .sort("lastMessage.date", Sort.DESCENDING)
             .findAllAsync()
 
     override fun getConversationsSnapshot(unreadAtTop: Boolean): List<Conversation> =
@@ -107,6 +147,7 @@ class ConversationRepositoryImpl @Inject constructor(
         Realm.getDefaultInstance().use { realm ->
             realm.where(Conversation::class.java)
                 .notEqualTo("id", 0L)
+                .withoutHidden()
                 .isNotNull("lastMessage")
                 .beginGroup()
                 .equalTo("pinned", true)
@@ -155,12 +196,14 @@ class ConversationRepositoryImpl @Inject constructor(
         val conversations = realm.copyFromRealm(realm
             .where(Conversation::class.java)
             .notEqualTo("id", 0L)
+            .withoutHidden()
             .isNotNull("lastMessage")
             .equalTo("blocked", false)
             .isNotEmpty("recipients")
             .sort("pinned", Sort.DESCENDING, "lastMessage.date", Sort.DESCENDING)
             .findAll())
 
+        val conversationsById = conversations.associateBy { it.id }
         val messagesByConversation = realm.copyFromRealm(realm
             .where(Message::class.java)
             .beginGroup()
@@ -170,9 +213,9 @@ class ConversationRepositoryImpl @Inject constructor(
             .endGroup()
             .findAll())
             .groupBy { message -> message.threadId }
-            .filter { (threadId, _) -> conversations.firstOrNull { it.id == threadId } != null }
-            .map { (threadId, messages) -> Pair(conversations.first { it.id == threadId }, messages.size) }
-            .map { (conversation, messages) -> SearchResult(searchQuery, conversation, messages) }
+            .mapNotNull { (threadId, messages) ->
+                conversationsById[threadId]?.let { SearchResult(searchQuery, it, messages.size) }
+            }
             .sortedByDescending { result -> result.messages }
             .toList()
 
@@ -284,6 +327,7 @@ class ConversationRepositoryImpl @Inject constructor(
             realm.where(Conversation::class.java)
                 .sort("lastMessage.date", Sort.DESCENDING)
                 .notEqualTo("id", 0L)
+                .withoutHidden()
                 .isNotNull("lastMessage")
                 .equalTo("archived", false)
                 .equalTo("blocked", false)

@@ -18,14 +18,16 @@
  */
 package dev.octoshrimpy.quik.common.widget
 
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import androidx.core.graphics.ColorUtils
+import dev.octoshrimpy.quik.util.Preferences
 import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.widget.FrameLayout
-import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.Navigator
 import dev.octoshrimpy.quik.common.util.Colors
-import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 import dev.octoshrimpy.quik.common.util.extensions.setTint
 import dev.octoshrimpy.quik.databinding.AvatarViewBinding
 import dev.octoshrimpy.quik.injection.appComponent
@@ -39,7 +41,9 @@ class AvatarView @JvmOverloads constructor(
 
     @Inject lateinit var colors: Colors
     @Inject lateinit var navigator: Navigator
+    @Inject lateinit var prefs: Preferences
 
+    private val shape = GradientDrawable().apply { orientation = GradientDrawable.Orientation.TL_BR }
     private var lookupKey: String? = null
     private var fullName: String? = null
     private var photoUri: String? = null
@@ -55,7 +59,6 @@ class AvatarView @JvmOverloads constructor(
         theme = colors.theme()
 
         layout = AvatarViewBinding.inflate(LayoutInflater.from(context), this)
-        setBackgroundResource(R.drawable.circle)
         clipToOutline = true
     }
 
@@ -79,9 +82,17 @@ class AvatarView @JvmOverloads constructor(
         }
     }
 
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        val square = !isInEditMode && prefs.squareAvatars.get()
+        shape.cornerRadius = if (square) w * 0.32f else w / 2f
+        invalidateOutline()
+    }
+
     private fun updateView() {
         // Apply theme
-        setBackgroundTint(theme.theme)
+        shape.colors = intArrayOf(ColorUtils.blendARGB(theme.theme, Color.WHITE, 0.22f), theme.theme)
+        background = shape
         layout.initial.setTextColor(theme.textPrimary)
         layout.icon.setTint(theme.textPrimary)
 

@@ -54,12 +54,12 @@
     <string name="archived_empty_text">Архивированные беседы будут появляться здесь</string>
     <string name="main_fab_cd">Начать новую беседу</string>
     <string name="main_default_sms_title">Снова полюбите писать</string>
-    <string name="main_default_sms_message">Сделать QUIK приложением SMS по умолчанию</string>
+    <string name="main_default_sms_message">Сделать YoloSMS приложением SMS по умолчанию</string>
     <string name="main_default_sms_change">Изменить</string>
     <string name="main_permission_required">Требуется разрешение</string>
-    <string name="main_permission_sms">QUIK необходимо разрешение для отправки и просмотра SMS-сообщений</string>
-    <string name="main_permission_contacts">QUIK необходимо разрешение для просмотра контактов</string>
-    <string name="main_permission_notifications">QUIK требуется разрешение для отображения уведомлений</string>
+    <string name="main_permission_sms">YoloSMS необходимо разрешение для отправки и просмотра SMS-сообщений</string>
+    <string name="main_permission_contacts">YoloSMS необходимо разрешение для просмотра контактов</string>
+    <string name="main_permission_notifications">YoloSMS требуется разрешение для отображения уведомлений</string>
     <string name="main_permission_allow">Разрешить</string>
     <string name="drawer_inbox">Входящие</string>
     <string name="drawer_archived">Архив</string>
@@ -69,7 +69,7 @@
     <string name="drawer_settings">Настройки</string>
     <string name="drawer_help">Помощь и обратная связь</string>
     <string name="drawer_invite">Пригласить друзей</string>
-    <string name="rate_title">Нравится QUIK?</string>
+    <string name="rate_title">Нравится YoloSMS?</string>
     <string name="rate_summary">Поделитесь любовью и оцените нас в Google Play!</string>
     <string name="rate_okay">OK!</string>
     <string name="rate_dismiss">ОТКЛОНИТЬ</string>
@@ -226,6 +226,7 @@
         <item>Позвонить</item>
         <item>Пометить прочитанным</item>
         <item>Пометить непрочитанным</item>
+        <item>Озвучить</item>
     </string-array>
     <string name="settings_delivery_title">Отчёты о доставке</string>
     <string name="settings_delivery_summary">Подтверждение успешной отправки сообщений</string>
@@ -252,7 +253,7 @@
     <string name="settings_mms_size_title">Автоматически сжимать вложения MMS</string>
     <string name="settings_sync_title">Синхронизация сообщений</string>
     <string name="settings_sync_summary">Принудительная синхронизация сообщений с собственной базой данных SMS Android</string>
-    <string name="settings_about_title">О QUIK</string>
+    <string name="settings_about_title">О YoloSMS</string>
     <string name="settings_version">Версия %s</string>
     <string name="settings_logging_enabled">Ведение журнала отладки включено</string>
     <string name="settings_logging_disabled">Ведение журнала отладки отключено</string>
@@ -262,7 +263,7 @@
     <string name="blocking_drop_summary">Удалять входящие сообщения от заблокированных отправителей, а не скрывать их</string>
     <string name="blocking_conversations">Заблокированные беседы</string>
     <string name="blocking_manager_title">Управление блокировкой</string>
-    <string name="blocking_manager_qksms_summary">Встроенная функция блокировки QUIK</string>
+    <string name="blocking_manager_qksms_summary">Встроенная функция блокировки YoloSMS</string>
     <string name="blocking_manager_call_blocker_summary">Чёрный список с возможностью работы по расписанию для блокировки сообщений со спамом, звонков с определённых и неизвестных номеров</string>
     <string name="blocking_manager_call_control_summary">Автоматическая фильтрация звонков и сообщений в одном удобном месте! Community IQ™ позволяет предотвратить получение нежелательных сообщений от известных сообществу спаммеров</string>
     <string name="blocking_manager_sia_summary">Автоматически фильтровать сообщения от нежелательных номеров, используя приложение «Should I Answer»</string>
@@ -317,6 +318,7 @@
         <item>Позвонить</item>
         <item>Прочитано</item>
         <item>Ответить</item>
+        <item>Озвучить</item>
     </string-array>
     <string name="button_yes">Да</string>
     <string name="button_continue">Продолжить</string>
@@ -352,6 +354,7 @@
         <item>Обычный</item>
         <item>Крупный</item>
         <item>Большой</item>
+        <item>Огромный</item>
     </string-array>
     <string-array name="delayed_sending_labels">
         <item>Без задержки</item>
@@ -489,6 +492,14 @@
     <string name="deduplicating_messages_finished">Дедупликация сообщений завершена!</string>
     <string name="deduplicating_messages_no_messages">Дубликатов сообщений не обнаружено.</string>
     <string name="deduplicating_messages_failed">Не удалось выполнить дедупликацию сообщений, повторите попытку</string>
-    <string name="about_developer">Команда замечательных людей со всего мира!</string>
+    <string name="about_developer">Форк QUIK (octoshrimpy) и QKSMS (Moez Bhatti)</string>
     <string name="notification_foreground_worker_channel_name">Канал уведомлений при получении сообщений</string>
+    <string-array name="messageLinkHandlings">
+        <item>Блокировать</item>
+        <item>Открывать сразу</item>
+        <item>Спрашивать перед открытием</item>
+    </string-array>
+    <string name="main_permission_dismiss">Скрыть</string>
+    <string name="message_content_filters_dialog_error_empty">Введите текст фильтра</string>
+    <string name="message_content_filters_dialog_error_invalid_regex">Ошибка в регулярном выражении</string>
 </resources>

@@ -18,6 +18,7 @@
  */
 package dev.octoshrimpy.quik.common.widget
 
+import dev.octoshrimpy.quik.R
 import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
@@ -53,7 +54,7 @@ class GroupAvatarView @JvmOverloads constructor(
 
     private fun updateView() {
         layout.avatar1Frame.setBackgroundTint(when (recipients.size > 1) {
-            true -> context.resolveThemeColor(android.R.attr.windowBackground)
+            true -> context.resolveThemeColor(R.attr.yoloCard)
             false -> context.getColorCompat(android.R.color.transparent)
         })
         layout.avatar1Frame.updateLayoutParams<LayoutParams> {

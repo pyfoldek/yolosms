@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yolo_nav_chats">Chats</string>
+    <string name="yolo_nav_archive">Archive</string>
+    <string name="yolo_nav_hidden">Hidden</string>
+    <string name="yolo_nav_settings">Settings</string>
+    <string name="yolo_search">Search</string>
+    <string name="yolo_hide_chat">Hide chat</string>
+    <string name="yolo_unhide_chat">Show in the list again</string>
+    <string name="yolo_hidden_empty">Hidden chats live here. Long-press a chat and tap the lock to hide it.</string>
+    <string name="yolo_need_screen_lock">Set a screen lock on the device first</string>
+    <string name="yolo_vault_locked">Hidden chats are locked</string>
+    <string name="yolo_app_locked">YoloSMS is locked</string>
+    <string name="yolo_unlock">Unlock</string>
+    <string name="yolo_code_copied">Code copied</string>
+    <string name="yolo_copy_code">Copy code</string>
+    <string name="yolo_link_cleaned">Tracking parameters were removed.</string>
+    <string name="yolo_custom_color">Custom colour</string>
+    <string name="yolo_corners">Corners</string>
+    <string name="yolo_density">List density</string>
+    <string name="yolo_backdrop">Chat background</string>
+    <string name="yolo_colored_bubbles">Coloured bubbles</string>
+    <string name="yolo_colored_bubbles_summary">Paint incoming messages in the contact\'s colour</string>
+    <string name="yolo_square_avatars">Square avatars</string>
+    <string name="yolo_category_privacy">Privacy</string>
+    <string name="yolo_category_messages">Messages</string>
+    <string name="yolo_category_tools">Tools</string>
+    <string name="yolo_app_lock">App lock</string>
+    <string name="yolo_app_lock_summary">Fingerprint, face or the device PIN</string>
+    <string name="yolo_lock_timeout">Lock after</string>
+    <string name="yolo_discreet">Discreet mode</string>
+    <string name="yolo_discreet_summary">Hides message texts in the chat list and the widget</string>
+    <string name="yolo_clean_links">Clean links</string>
+    <string name="yolo_clean_links_summary">Removes tracking tags before opening a link</string>
+    <string name="yolo_code_lifetime">Delete one-time codes</string>
+    <string name="yolo_no_app">No app can open this link</string>
+    <string name="yolo_message_utils">Message clean-up</string>
+
+    <string-array name="yolo_filters">
+        <item>All</item>
+        <item>Unread</item>
+        <item>People</item>
+        <item>Services</item>
+        <item>Codes</item>
+    </string-array>
+
+    <string-array name="yolo_corners">
+        <item>Small</item>
+        <item>Large</item>
+        <item>Extra large</item>
+    </string-array>
+
+    <string-array name="yolo_densities">
+        <item>Compact</item>
+        <item>Normal</item>
+        <item>Spacious</item>
+    </string-array>
+
+    <string-array name="yolo_backdrops">
+        <item>Plain</item>
+        <item>Gradient</item>
+        <item>Dots</item>
+    </string-array>
+
+    <string-array name="yolo_lock_timeouts">
+        <item>Right away</item>
+        <item>1 minute</item>
+        <item>5 minutes</item>
+        <item>15 minutes</item>
+    </string-array>
+
+    <string-array name="yolo_code_lifetimes">
+        <item>Never</item>
+        <item>After a day</item>
+        <item>After a week</item>
+        <item>After a month</item>
+    </string-array>
+
+    <string-array name="yolo_link_risks">
+        <item>The address uses look-alike letters, it may imitate another site.</item>
+        <item>The address is a bare IP number instead of a site name.</item>
+        <item>The address hides a login part before the real site name.</item>
+        <item>A shortened link: the real address is not visible.</item>
+        <item>The connection is not encrypted.</item>
+    </string-array>
+
+    <string-array name="yolo_palettes">
+        <item>System</item>
+        <item>Violet</item>
+        <item>Blue</item>
+        <item>Sky</item>
+        <item>Teal</item>
+        <item>Green</item>
+        <item>Lime</item>
+        <item>Amber</item>
+        <item>Orange</item>
+        <item>Red</item>
+        <item>Pink</item>
+        <item>Mono</item>
+    </string-array>
+
+</resources>
