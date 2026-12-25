@@ -52,6 +52,7 @@ def tap(text=None, id=None, long=False, wait=1.5, scroll=0):
         pos = find(text, id)
         if pos:
             x, y = pos
+            print('tap', text or id, pos)
             sh(f'input swipe {x} {y} {x} {y} 900' if long else f'input tap {x} {y}')
             time.sleep(wait)
             return True
@@ -149,6 +150,9 @@ def chats():
     time.sleep(5)
     expect('739154')
     sh('cmd statusbar expand-notifications'); time.sleep(2); shot('03-notification')
+    if not find('Скопировать код') and not find('СКОПИРОВАТЬ КОД'):
+        # the four chats come as one closed group
+        tap(text='Your login code'); sh('input swipe 500 700 500 1300 400'); time.sleep(1); shot('03-group')
     expect('Скопировать код'.upper() if find('СКОПИРОВАТЬ КОД') else 'Скопировать код')
     sh('cmd statusbar collapse'); time.sleep(1)
 
