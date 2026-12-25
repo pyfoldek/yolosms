@@ -2,12 +2,13 @@
 """Installs the APK on a running emulator, walks through the app and saves screenshots.
 
 Fails if the app crashed or an expected screen did not show up.
-Usage: emulator.py app.apk output_dir
+Usage: emulator.py app.apk output_dir part, where part is chats, privacy or look.
+The parts do not depend on each other, so CI runs them in parallel.
 """
 import os, re, subprocess, sys, time
 import xml.etree.ElementTree as ET
 
-APK, OUT = sys.argv[1], sys.argv[2]
+APK, OUT, PART = sys.argv[1:4]
 PKG = 'org.pyfold.yolosms'
 os.makedirs(OUT, exist_ok=True)
 failures = []
@@ -108,10 +109,11 @@ def seed():
     for address, kind, ago, read, text in messages:
         lines.append(f'content insert --uri content://sms --bind address:s:"{address}" --bind type:i:{kind} '
                      f'--bind date:l:{now - ago * minute} --bind read:i:{read} --bind body:s:"{text}"')
-    with open('/tmp/seed.sh', 'w') as f:
-        f.write('\n'.join(lines))
-    adb('push', '/tmp/seed.sh', '/data/local/tmp/seed.sh', check=True)
-    print(sh('sh /data/local/tmp/seed.sh 2>&1')[:1500])
+    sh('appops set com.android.shell WRITE_SMS allow')
+    for line in lines:
+        out = sh(line + ' 2>&1').strip()
+        if out: print('SEED', line[:150], '->', out[:160].replace('\n', ' '), '...', out[-160:].replace('\n', ' '))
+    print('messages in the system:', sh('content query --uri content://sms --projection address 2>&1').count('Row:'))
 
 
 adb('root'); time.sleep(3); adb('wait-for-device')
@@ -125,61 +127,87 @@ adb('logcat', '-c')
 
 print(sh(f'am start -W -n {PKG}/dev.octoshrimpy.quik.feature.main.MainActivity 2>&1'))
 time.sleep(12)
+if not find('Аня Смирнова'):
+    # the system storage took nothing, let the messages arrive over the air
+    print('sending the messages through the emulator')
+    for number, text in (('+79161234502', 'Скинь адрес сервиса'), ('+79161234503', 'Купи по дороге хлеб и молоко'),
+                         ('900', 'Код подтверждения: 482913. Никому его не сообщайте.'), ('+79161234501', 'Давай в семь у метро')):
+        adb('emu', 'sms', 'send', number, text); time.sleep(3)
 shot('01-chats')
 expect('Аня Смирнова'); expect('Чаты')
 
-tap(text='Коды'); shot('02-codes'); expect('482913'); expect('Мама', False)
-tap(text='Люди'); expect('Мама'); expect('482913', False)
-tap(text='Все')
+start = f'am start -n {PKG}/dev.octoshrimpy.quik.feature.main.MainActivity'
 
-# a message arriving while the app is open, and its notification
-adb('emu', 'sms', 'send', '+79161234502', 'Your login code is 739154')
-time.sleep(5)
-expect('739154')
-sh('cmd statusbar expand-notifications'); time.sleep(2); shot('03-notification')
-expect('Скопировать код'.upper() if find('СКОПИРОВАТЬ КОД') else 'Скопировать код')
-sh('cmd statusbar collapse'); time.sleep(1)
 
-tap(text='Аня Смирнова', wait=3); shot('04-chat'); expect('Давай в семь у метро')
-tap(id='message'); sh('input text "Hello"'); time.sleep(1); shot('05-typing')
-back(2)
-if not find('Архив'): back()
-tap(text='900', wait=3); shot('06-code'); expect('482913'); tap(id='copyCode'); back()
+def chats():
+    tap(text='Коды'); shot('02-codes'); expect('482913'); expect('Мама', False)
+    tap(text='Люди'); expect('Мама'); expect('482913', False)
+    tap(text='Все')
 
-tap(id='toolbarSearch'); sh('input text "login"'); time.sleep(3); shot('07-search'); expect('login')
-back(3)
-if not find('Чаты'):
+    # a message arriving while the app is open, and its notification
+    adb('emu', 'sms', 'send', '+79161234502', 'Your login code is 739154')
+    time.sleep(5)
+    expect('739154')
+    sh('cmd statusbar expand-notifications'); time.sleep(2); shot('03-notification')
+    expect('Скопировать код'.upper() if find('СКОПИРОВАТЬ КОД') else 'Скопировать код')
+    sh('cmd statusbar collapse'); time.sleep(1)
+
+    tap(text='Аня Смирнова', wait=3); shot('04-chat'); expect('Давай в семь у метро')
+    tap(id='message'); sh('input text "Hello"'); time.sleep(1); shot('05-typing')
+    back(2)
+    if not find('Архив'): back()
+    tap(text='900', wait=3); shot('06-code'); expect('482913'); tap(id='copyCode'); back()
+
+    tap(id='toolbarSearch'); sh('input text "login"'); time.sleep(3); shot('07-search'); expect('login')
+    back(3)
+    if not find('Чаты'):
+        sh(f'am start -n {PKG}/dev.octoshrimpy.quik.feature.main.MainActivity'); time.sleep(3)
+
+
+def privacy():
+    # hidden chats need a screen lock
+    sh('locksettings set-pin 1234'); time.sleep(2)
+    tap(text='Мама', long=True); shot('08-selection')
+    if find('Скрыть чат'): tap(text='Скрыть чат')
+    else:
+        tap(text='Ещё'); tap(text='Скрыть чат')
+    time.sleep(1); expect('Мама', False)
+    tap(text='Скрытые', wait=3); shot('09-pin')
+    sh('input text 1234'); sh('input keyevent ENTER'); time.sleep(3)
+    expect('Мама'); shot('10-hidden')
+    tap(text='Чаты'); expect('Мама', False)
+
+
+    # app lock: after leaving the app its content must be covered
+    tap(text='Настройки', wait=3)
+    tap(text='Блокировка приложения', scroll=5, wait=2)
+    sh('input keyevent HOME'); time.sleep(3)
+    sh(f'am start -n {PKG}/dev.octoshrimpy.quik.feature.main.MainActivity'); time.sleep(4)
+    expect('Блокировка приложения', False); expect('Аня Смирнова', False)
+    sh('input text 1234'); sh('input keyevent ENTER'); time.sleep(3)
+    expect('Аня Смирнова' if find('Аня Смирнова') else 'Блокировка приложения')
+
+
+def look():
+    tap(text='Настройки', wait=3); shot('11-settings'); expect('Скругления')
+    sh('input swipe 500 1700 500 500 300'); time.sleep(1); shot('12-settings')
+    sh('input swipe 500 1700 500 500 300'); time.sleep(1); shot('13-settings')
+    for _ in range(5): sh('input swipe 500 1700 500 400 200')
+    time.sleep(1); shot('14-settings')
+    tap(text='О YoloSMS'); shot('15-about'); back()
+    back()
+
+    # dark theme and another palette
+    sh('cmd uimode night yes'); time.sleep(3)
     sh(f'am start -n {PKG}/dev.octoshrimpy.quik.feature.main.MainActivity'); time.sleep(3)
+    shot('16-dark')
+    tap(text='Аня Смирнова', wait=3); shot('17-dark-chat'); back()
+    tap(text='Настройки', wait=3); shot('18-dark-settings')
+    tap(text='Бирюзовая', wait=3); shot('19-teal'); back(); shot('20-teal-chats')
+    sh('cmd uimode night no'); time.sleep(3)
 
-# hidden chats need a screen lock
-sh('locksettings set-pin 1234'); time.sleep(2)
-tap(text='Мама', long=True); shot('08-selection')
-if find('Скрыть чат'): tap(text='Скрыть чат')
-else:
-    tap(text='Ещё'); tap(text='Скрыть чат')
-time.sleep(1); expect('Мама', False)
-tap(text='Скрытые', wait=3); shot('09-pin')
-sh('input text 1234'); sh('input keyevent ENTER'); time.sleep(3)
-expect('Мама'); shot('10-hidden')
-tap(text='Чаты'); expect('Мама', False)
 
-tap(text='Настройки', wait=3); shot('11-settings'); expect('Скругления')
-sh('input swipe 500 1700 500 500 300'); time.sleep(1); shot('12-settings')
-sh('input swipe 500 1700 500 500 300'); time.sleep(1); shot('13-settings')
-tap(text='Блокировка приложения', scroll=0) if find('Блокировка приложения') else None
-for _ in range(5): sh('input swipe 500 1700 500 400 200')
-time.sleep(1); shot('14-settings')
-tap(text='О YoloSMS'); shot('15-about'); back()
-back()
-
-# dark theme and another palette
-sh('cmd uimode night yes'); time.sleep(3)
-sh(f'am start -n {PKG}/dev.octoshrimpy.quik.feature.main.MainActivity'); time.sleep(3)
-shot('16-dark')
-tap(text='Аня Смирнова', wait=3); shot('17-dark-chat'); back()
-tap(text='Настройки', wait=3); shot('18-dark-settings')
-tap(text='Бирюзовая', wait=3); shot('19-teal'); back(); shot('20-teal-chats')
-sh('cmd uimode night no')
+{'chats': chats, 'privacy': privacy, 'look': look}[PART]()
 
 log = adb('logcat', '-d').decode(errors='replace')
 with open(f'{OUT}/logcat.txt', 'w') as f:

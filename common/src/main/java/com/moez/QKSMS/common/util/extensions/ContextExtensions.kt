@@ -63,7 +63,12 @@ fun Context.resolveThemeColor(attributeId: Int, default: Int = 0): Int {
     val outValue = TypedValue()
     val wasResolved = theme.resolveAttribute(attributeId, outValue, true)
 
-    return if (wasResolved) getColorCompat(outValue.resourceId) else default
+    return when {
+        !wasResolved -> default
+        // a color written right in the theme has no resource
+        outValue.resourceId == 0 -> outValue.data
+        else -> getColorCompat(outValue.resourceId)
+    }
 }
 
 fun Context.resolveThemeColorStateList(attributeId: Int, default: Int = 0): ColorStateList {

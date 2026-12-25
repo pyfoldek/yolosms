@@ -104,8 +104,10 @@ class ConversationRepositoryImpl @Inject constructor(
         when (filter) {
             InboxFilter.ALL -> Unit
             InboxFilter.UNREAD -> query.equalTo("lastMessage.read", false)
-            InboxFilter.PEOPLE -> query.isNotNull("recipients.contact")
-            InboxFilter.SERVICES -> query.isNull("recipients.contact")
+            // Realm cannot compare a link behind a list with null, but the key of a saved contact is never empty
+            InboxFilter.PEOPLE -> query.notEqualTo("recipients.contact.lookupKey", "")
+            InboxFilter.SERVICES -> query.not().beginGroup()
+                .notEqualTo("recipients.contact.lookupKey", "").endGroup()
             InboxFilter.CODES -> {
                 // Realm ignores case for Latin letters only, so Cyrillic words are listed twice
                 query.beginGroup()
