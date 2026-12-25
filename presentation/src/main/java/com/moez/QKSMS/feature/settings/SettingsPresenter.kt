@@ -74,6 +74,9 @@ class SettingsPresenter @Inject constructor(
                 .map { millis -> dateFormatter.getTimestamp(millis) }
                 .subscribe { nightEnd -> newState { copy(nightEnd = nightEnd) } }
 
+        disposables += prefs.material.asObservable()
+                .subscribe { material -> newState { copy(material = material) } }
+
         disposables += prefs.black.asObservable()
                 .subscribe { black -> newState { copy(black = black) } }
 
@@ -173,6 +176,8 @@ class SettingsPresenter @Inject constructor(
                             val date = nightModeManager.parseTime(prefs.nightEnd.get())
                             view.showEndTimePicker(date.get(Calendar.HOUR_OF_DAY), date.get(Calendar.MINUTE))
                         }
+
+                        R.id.material -> prefs.material.set(!prefs.material.get())
 
                         R.id.black -> prefs.black.set(!prefs.black.get())
 

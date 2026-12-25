@@ -5,7 +5,7 @@
             <size android:width="52dp" android:height="32dp" />
             <corners android:radius="16dp" />
             <solid android:color="?attr/yoloCardHigh" />
-            <stroke android:width="2dp" android:color="?attr/yoloDivider" />
+            <stroke android:width="?attr/yoloLineWidth" android:color="?attr/yoloDivider" />
         </shape>
     </item>
     <item android:state_checked="true">
@@ -13,15 +13,15 @@
             <size android:width="52dp" android:height="32dp" />
             <corners android:radius="16dp" />
             <solid android:color="?attr/yoloPrimary" />
-            <stroke android:width="2dp" android:color="?attr/yoloLine" />
+            <stroke android:width="?attr/yoloLineWidth" android:color="?attr/yoloLine" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
             <size android:width="52dp" android:height="32dp" />
             <corners android:radius="16dp" />
-            <solid android:color="?attr/yoloCard" />
-            <stroke android:width="2dp" android:color="?attr/yoloLine" />
+            <solid android:color="?attr/yoloTrackOff" />
+            <stroke android:width="?attr/yoloLineWidth" android:color="?attr/yoloLine" />
         </shape>
     </item>
 </selector>

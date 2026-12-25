@@ -43,7 +43,10 @@ def find(text=None, id=None):
     for n in nodes():
         if (text and (text in n.get('text', '') or text in n.get('content-desc', ''))) or \
                 (id and n.get('resource-id', '').endswith('/' + id)):
-            x1, y1, x2, y2 = map(int, re.findall(r'\d+', n.get('bounds')))
+            x1, y1, x2, y2 = map(int, re.findall(r'-?\d+', n.get('bounds')))
+            if x2 <= x1 or y2 <= y1:
+                print('empty bounds:', text or id, n.get('bounds'))
+                continue
             return (x1 + x2) // 2, (y1 + y2) // 2
 
 
@@ -176,14 +179,14 @@ def privacy():
     else:
         tap(text='Ещё'); tap(text='Скрыть чат')
     time.sleep(1); expect('Мама', False)
-    tap(text='Скрытые', wait=3); shot('09-pin')
+    tap(id='hidden', wait=3); shot('09-pin')
     sh('input text 1234'); sh('input keyevent ENTER'); time.sleep(3)
     expect('Мама'); shot('10-hidden')
-    tap(text='Чаты'); expect('Мама', False)
+    tap(id='inbox'); expect('Мама', False)
 
 
     # app lock: after leaving the app its content must be covered
-    tap(text='Настройки', wait=3)
+    tap(id='settings', wait=3)
     tap(text='Блокировка приложения', scroll=5, wait=2)
     sh('input keyevent HOME'); time.sleep(3)
     sh(f'am start -n {PKG}/dev.octoshrimpy.quik.feature.main.MainActivity'); time.sleep(4)
@@ -193,7 +196,7 @@ def privacy():
 
 
 def look():
-    tap(text='Настройки', wait=3); shot('11-settings'); expect('Скругления')
+    tap(id='settings', wait=3); shot('11-settings'); expect('Скругления')
     sh('input swipe 500 1700 500 500 300'); time.sleep(1); shot('12-settings')
     sh('input swipe 500 1700 500 500 300'); time.sleep(1); shot('13-settings')
     for _ in range(5): sh('input swipe 500 1700 500 400 200')
@@ -206,9 +209,13 @@ def look():
     sh(f'am start -n {PKG}/dev.octoshrimpy.quik.feature.main.MainActivity'); time.sleep(3)
     shot('16-dark')
     tap(text='Аня Смирнова', wait=3); shot('17-dark-chat'); back()
-    tap(text='Настройки', wait=3); shot('18-dark-settings')
+    tap(id='settings', wait=3); shot('18-dark-settings')
     tap(text='Бирюзовая', wait=3); shot('19-teal'); back(); shot('20-teal-chats')
+    # the previous Material look
+    tap(id='settings', wait=3); tap(id='material', wait=4); shot('21-material-settings'); back(); shot('22-material-chats')
+    tap(text='Аня Смирнова', wait=3); shot('23-material-chat'); back()
     sh('cmd uimode night no'); time.sleep(3)
+    sh(start); time.sleep(3); shot('24-material-light')
 
 
 {'chats': chats, 'privacy': privacy, 'look': look}[PART]()

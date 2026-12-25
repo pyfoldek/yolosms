@@ -4,6 +4,7 @@ import androidx.core.graphics.ColorUtils
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
+import android.util.TypedValue
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
@@ -29,7 +30,10 @@ object YoloShapes {
 
     /** Flat paint inside a line. */
     fun outlined(context: Context, color: Int, radius: Float) = rounded(color, radius).apply {
-        setStroke(2.dpToPx(context), context.resolveThemeColor(R.attr.yoloLine))
+        val width = TypedValue()
+        context.theme.resolveAttribute(R.attr.yoloLineWidth, width, true)
+        val pixels = width.getDimension(context.resources.displayMetrics).toInt()
+        if (pixels > 0) setStroke(pixels, context.resolveThemeColor(R.attr.yoloLine))
     }
 
     /** Card with a ripple, highlighted while its row is selected (activated). */
@@ -37,7 +41,7 @@ object YoloShapes {
         val radius = radius(context, prefs)
         // the paint is bright in both themes, white text would vanish on it
         val darkText = ColorUtils.calculateLuminance(context.resolveThemeColor(R.attr.yoloOnSurface)) < .5
-        val selected = if (darkText) R.attr.yoloPrimaryContainer else R.attr.yoloCardHighest
+        val selected = if (darkText || prefs.material.get()) R.attr.yoloPrimaryContainer else R.attr.yoloCardHighest
         val content = StateListDrawable().apply {
             addState(
                 intArrayOf(android.R.attr.state_activated),

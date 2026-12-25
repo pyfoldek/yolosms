@@ -29,10 +29,30 @@ object Palettes {
         Palette(R.style.Palette_Mono, 0xFF4E4E4E.toInt(), 0xFFBEA9FF.toInt(), 0xFFC6C6C6.toInt(), 0xFFBEA9FF.toInt()),
     )
 
+    /** The Material look from before the outlines. */
+    private val calm = listOf(
+        Palette(R.style.Palette_CalmViolet, 0xFF7544D0.toInt(), 0xFFE8D5FF.toInt(), 0xFFD8BAFF.toInt(), 0xFF553C7D.toInt()),
+        Palette(R.style.Palette_CalmBlue, 0xFF005ECE.toInt(), 0xFFD7DAFF.toInt(), 0xFFBBC3FF.toInt(), 0xFF2C4688.toInt()),
+        Palette(R.style.Palette_CalmSky, 0xFF006B90.toInt(), 0xFFB7E3FF.toInt(), 0xFF7CD0FF.toInt(), 0xFF004F6C.toInt()),
+        Palette(R.style.Palette_CalmTeal, 0xFF007064.toInt(), 0xFF94EDDE.toInt(), 0xFF23DEC8.toInt(), 0xFF00534A.toInt()),
+        Palette(R.style.Palette_CalmGreen, 0xFF1E7227.toInt(), 0xFFBCE8B8.toInt(), 0xFF89D986.toInt(), 0xFF16541C.toInt()),
+        Palette(R.style.Palette_CalmLime, 0xFF536C00.toInt(), 0xFFD8E2A9.toInt(), 0xFFB4D34A.toInt(), 0xFF3E4F02.toInt()),
+        Palette(R.style.Palette_CalmAmber, 0xFF875A00.toInt(), 0xFFFDD7A6.toInt(), 0xFFFFBA45.toInt(), 0xFF644200.toInt()),
+        Palette(R.style.Palette_CalmOrange, 0xFFAB4200.toInt(), 0xFFFFD4BF.toInt(), 0xFFFFB690.toInt(), 0xFF763713.toInt()),
+        Palette(R.style.Palette_CalmRed, 0xFFBD2729.toInt(), 0xFFFFD3CC.toInt(), 0xFFFFB4A9.toInt(), 0xFF802D28.toInt()),
+        Palette(R.style.Palette_CalmPink, 0xFFB42973.toInt(), 0xFFFFD0E3.toInt(), 0xFFFFB0D0.toInt(), 0xFF7F2853.toInt()),
+        Palette(R.style.Palette_CalmMono, 0xFF636363.toInt(), 0xFFDDDDDD.toInt(), 0xFFC6C6C6.toInt(), 0xFF494949.toInt()),
+    )
+
     val count get() = builtIn.size + 1
 
     /** Built-in palette for a preference value; the wallpaper palette falls back to violet. */
-    fun get(id: Int): Palette = builtIn.getOrElse(id - 1) { builtIn[0] }
+    fun get(id: Int, material: Boolean): Palette =
+        (if (material) calm else builtIn).let { it.getOrElse(id - 1) { _ -> it[0] } }
 
-    fun style(id: Int): Int = if (id == SYSTEM) R.style.Palette_System else get(id).style
+    fun style(id: Int, material: Boolean): Int = when {
+        id != SYSTEM -> get(id, material).style
+        material -> R.style.Palette_CalmSystem
+        else -> R.style.Palette_System
+    }
 }

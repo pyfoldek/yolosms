@@ -22,6 +22,6 @@
 
     <corners android:radius="1000dp" />
     <solid android:color="@android:color/white" />
-    <stroke android:width="2dp" android:color="?attr/yoloLine" />
+    <stroke android:width="?attr/yoloLineWidth" android:color="?attr/yoloLine" />
 
 </shape>

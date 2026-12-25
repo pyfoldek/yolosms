@@ -41,6 +41,18 @@
     <attr name="yoloSecond" format="color" />
     <attr name="yoloThird" format="color" />
     <attr name="yoloLine" format="color" />
+    <!-- What the two looks draw differently, see tools/palettes.py -->
+    <attr name="yoloLineWidth" format="dimension" />
+    <attr name="yoloTitleFont" format="reference|string" />
+    <attr name="yoloTitleExpanded" format="dimension" />
+    <attr name="yoloNav" format="color" />
+    <attr name="yoloNavPill" format="color" />
+    <attr name="yoloNavIcon" format="color" />
+    <attr name="yoloNavIconOn" format="color" />
+    <attr name="yoloNavLabel" format="color" />
+    <attr name="yoloPopup" format="color" />
+    <attr name="yoloBubble" format="color" />
+    <attr name="yoloTrackOff" format="color" />
 
     <style name="AppLaunchTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:navigationBarColor">@color/launchSurface</item>

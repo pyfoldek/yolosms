@@ -116,8 +116,8 @@ class TextViewStyler @Inject constructor(
             else -> return
         }
 
-        // Titles keep the wide font
-        if (textSizeAttr != SIZE_TOOLBAR && !prefs.systemFont.get()) {
+        // Titles of the new look keep the wide font
+        if ((textSizeAttr != SIZE_TOOLBAR || prefs.material.get()) && !prefs.systemFont.get()) {
             fontProvider.getLato { lato ->
                 textView.setTypeface(lato, textView.typeface?.style ?: Typeface.NORMAL)
             }

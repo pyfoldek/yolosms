@@ -428,7 +428,7 @@ class MessagesAdapter @Inject constructor(
             if (!emojiOnly) setBackgroundTint(when {
                 message.isMe() -> context.resolveThemeColor(R.attr.yoloPrimaryContainer)
                 prefs.coloredBubbles.get() -> theme.theme
-                else -> context.resolveThemeColor(R.attr.yoloCard)
+                else -> context.resolveThemeColor(R.attr.yoloBubble)
             })
         }
 

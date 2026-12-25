@@ -210,6 +210,7 @@ class SettingsController : QkController<SettingsControllerBinding, SettingsView,
         binding.nightEnd.setVisible(state.nightModeId == Preferences.NIGHT_MODE_AUTO)
         binding.nightEnd.summary = state.nightEnd
 
+        binding.material.checkbox?.isChecked = state.material
         binding.black.setVisible(state.nightModeId != Preferences.NIGHT_MODE_OFF)
         binding.black.checkbox?.isChecked = state.black
 

@@ -17,5 +17,44 @@
         <item name="yoloSecond">@android:color/system_accent2_200</item>
         <item name="yoloThird">@android:color/system_accent3_100</item>
         <item name="yoloLine">#EDEDED</item>
+        <item name="yoloLineWidth">2dp</item>
+        <item name="yoloTitleFont">@font/wide</item>
+        <item name="yoloTitleExpanded">30dp</item>
+        <item name="yoloNav">#1C1C1C</item>
+        <item name="yoloNavPill">#FFFFFF</item>
+        <item name="yoloNavIcon">#FFFFFF</item>
+        <item name="yoloNavIconOn">#141414</item>
+        <item name="yoloNavLabel">#D8D8D8</item>
+        <item name="yoloPopup">?attr/yoloCard</item>
+        <item name="yoloBubble">?attr/yoloCard</item>
+        <item name="yoloTrackOff">?attr/yoloCard</item>
+    </style>
+    <style name="Palette.CalmSystem">
+        <item name="yoloSurface">@android:color/system_neutral1_900</item>
+        <item name="yoloCard">@android:color/system_neutral1_800</item>
+        <item name="yoloCardHigh">@android:color/system_neutral2_700</item>
+        <item name="yoloCardHighest">@android:color/system_neutral2_600</item>
+        <item name="yoloOnSurface">@android:color/system_neutral1_100</item>
+        <item name="yoloOnSurfaceVariant">@android:color/system_neutral2_200</item>
+        <item name="yoloOutline">@android:color/system_neutral2_400</item>
+        <item name="yoloDivider">@android:color/system_neutral2_700</item>
+        <item name="yoloPrimary">@android:color/system_accent1_200</item>
+        <item name="yoloOnPrimary">@android:color/system_accent1_800</item>
+        <item name="yoloPrimaryContainer">@android:color/system_accent1_700</item>
+        <item name="yoloOnPrimaryContainer">@android:color/system_accent1_100</item>
+        <item name="yoloSecond">@android:color/system_accent1_700</item>
+        <item name="yoloThird">@android:color/system_accent1_700</item>
+        <item name="yoloLine">@android:color/system_neutral2_400</item>
+        <item name="yoloLineWidth">0dp</item>
+        <item name="yoloTitleFont">sans-serif</item>
+        <item name="yoloTitleExpanded">44dp</item>
+        <item name="yoloNav">?attr/yoloCardHigh</item>
+        <item name="yoloNavPill">?attr/yoloPrimaryContainer</item>
+        <item name="yoloNavIcon">?attr/yoloOnSurfaceVariant</item>
+        <item name="yoloNavIconOn">?attr/yoloOnPrimaryContainer</item>
+        <item name="yoloNavLabel">?attr/yoloOnSurfaceVariant</item>
+        <item name="yoloPopup">?attr/yoloCardHigh</item>
+        <item name="yoloBubble">?attr/yoloCardHigh</item>
+        <item name="yoloTrackOff">?attr/yoloCardHighest</item>
     </style>
 </resources>

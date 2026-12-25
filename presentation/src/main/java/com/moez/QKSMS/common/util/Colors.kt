@@ -94,7 +94,7 @@ class Colors @Inject constructor(
                 context.getColor(android.R.color.system_accent1_600) to context.getColor(android.R.color.system_accent1_100)
             }
         }
-        val palette = Palettes.get(id)
+        val palette = Palettes.get(id, prefs.material.get())
         return if (night) palette.primaryDark to palette.containerDark else palette.primaryLight to palette.containerLight
     }
 
@@ -118,6 +118,7 @@ class Colors @Inject constructor(
         val pref = recipient?.let { prefs.theme(it.id) }
         val changes = listOfNotNull(
             prefs.palette.asObservable(),
+            prefs.material.asObservable(),
             prefs.customAccent.asObservable(),
             prefs.nightMode.asObservable(),
             prefs.night.asObservable(),

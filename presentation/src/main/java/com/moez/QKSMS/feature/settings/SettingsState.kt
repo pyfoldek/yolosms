@@ -27,6 +27,7 @@ data class SettingsState(
     val nightModeId: Int = Preferences.NIGHT_MODE_OFF,
     val nightStart: String = "",
     val nightEnd: String = "",
+    val material: Boolean = false,
     val black: Boolean = false,
     val autoColor: Boolean = true,
     val autoEmojiEnabled: Boolean = true,
