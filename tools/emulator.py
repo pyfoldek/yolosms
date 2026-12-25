@@ -68,13 +68,13 @@ def tap(text=None, id=None, long=False, wait=1.5, scroll=0):
     return False
 
 
-def expect(text, present=True):
+def expect(text=None, present=True, id=None):
     for _ in range(6):
-        if bool(find(text)) == present:
-            print('ok:', text, '' if present else '(absent)')
+        if bool(find(text, id)) == present:
+            print('ok:', text or id, '' if present else '(absent)')
             return
         time.sleep(1)
-    failures.append(f'expected {"" if present else "no "}{text!r}')
+    failures.append(f'expected {"" if present else "no "}{text or id!r}')
     print('FAILED:', failures[-1])
 
 
@@ -138,7 +138,7 @@ if not find('Аня Смирнова'):
                          ('900', 'Код подтверждения: 482913. Никому его не сообщайте.'), ('+79161234501', 'Давай в семь у метро')):
         adb('emu', 'sms', 'send', number, text); time.sleep(3)
 shot('01-chats')
-expect('Аня Смирнова'); expect('Чаты')
+expect('Аня Смирнова'); expect(id='inbox')
 
 start = f'am start -n {PKG}/dev.octoshrimpy.quik.feature.main.MainActivity'
 
@@ -155,19 +155,21 @@ def chats():
     sh('cmd statusbar expand-notifications'); time.sleep(2); shot('03-notification')
     if not find('Скопировать код') and not find('СКОПИРОВАТЬ КОД'):
         # the four chats come as one closed group
-        tap(text='Your login code'); sh('input swipe 500 700 500 1300 400'); time.sleep(1); shot('03-group')
+        for _ in range(2):  # the group, then its newest chat
+            if not find('Скопировать код') and find('Expand'): tap(text='Expand')
+        shot('03-group')
     expect('Скопировать код'.upper() if find('СКОПИРОВАТЬ КОД') else 'Скопировать код')
     sh('cmd statusbar collapse'); time.sleep(1)
 
     tap(text='Аня Смирнова', wait=3); shot('04-chat'); expect('Давай в семь у метро')
     tap(id='message'); sh('input text "Hello"'); time.sleep(1); shot('05-typing')
     back(2)
-    if not find('Архив'): back()
+    if not find(id='inbox'): back()
     tap(text='900', wait=3); shot('06-code'); expect('482913'); tap(id='copyCode'); back()
 
     tap(id='toolbarSearch'); sh('input text "login"'); time.sleep(3); shot('07-search'); expect('login')
     back(3)
-    if not find('Чаты'):
+    if not find(id='inbox'):
         sh(f'am start -n {PKG}/dev.octoshrimpy.quik.feature.main.MainActivity'); time.sleep(3)
 
 
