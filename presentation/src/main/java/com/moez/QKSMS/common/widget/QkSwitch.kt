@@ -19,13 +19,10 @@
 package dev.octoshrimpy.quik.common.widget
 
 import android.content.Context
-import android.content.res.ColorStateList
 import android.util.AttributeSet
 import androidx.appcompat.widget.SwitchCompat
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.util.Colors
-import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
-import dev.octoshrimpy.quik.common.util.extensions.withAlpha
 import dev.octoshrimpy.quik.injection.appComponent
 import dev.octoshrimpy.quik.util.Preferences
 import javax.inject.Inject
@@ -45,24 +42,12 @@ class QkSwitch @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
         super.onAttachedToWindow()
 
         if (!isInEditMode) {
-            val states = arrayOf(
-                    intArrayOf(-android.R.attr.state_enabled),
-                    intArrayOf(android.R.attr.state_checked),
-                    intArrayOf())
-
             setThumbResource(R.drawable.switch_thumb)
             setTrackResource(R.drawable.switch_track)
             background = null
 
-            thumbTintList = ColorStateList(states, intArrayOf(
-                    context.resolveThemeColor(R.attr.yoloOutline).withAlpha(0x60),
-                    context.resolveThemeColor(R.attr.yoloOnPrimary),
-                    context.resolveThemeColor(R.attr.yoloOutline)))
-
-            trackTintList = ColorStateList(states, intArrayOf(
-                    context.resolveThemeColor(R.attr.yoloCardHigh),
-                    context.resolveThemeColor(R.attr.yoloPrimary),
-                    context.resolveThemeColor(R.attr.yoloCardHighest)))
+            thumbTintList = null
+            trackTintList = null
         }
     }
 }

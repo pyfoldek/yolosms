@@ -6,13 +6,16 @@
         <item name="yoloCard">@android:color/system_neutral1_800</item>
         <item name="yoloCardHigh">@android:color/system_neutral2_700</item>
         <item name="yoloCardHighest">@android:color/system_neutral2_600</item>
-        <item name="yoloOnSurface">@android:color/system_neutral1_100</item>
+        <item name="yoloOnSurface">@android:color/system_neutral1_50</item>
         <item name="yoloOnSurfaceVariant">@android:color/system_neutral2_200</item>
         <item name="yoloOutline">@android:color/system_neutral2_400</item>
         <item name="yoloDivider">@android:color/system_neutral2_700</item>
         <item name="yoloPrimary">@android:color/system_accent1_200</item>
-        <item name="yoloOnPrimary">@android:color/system_accent1_800</item>
-        <item name="yoloPrimaryContainer">@android:color/system_accent1_700</item>
-        <item name="yoloOnPrimaryContainer">@android:color/system_accent1_100</item>
+        <item name="yoloOnPrimary">@android:color/system_accent1_900</item>
+        <item name="yoloPrimaryContainer">@android:color/system_accent3_200</item>
+        <item name="yoloOnPrimaryContainer">@android:color/system_neutral1_900</item>
+        <item name="yoloSecond">@android:color/system_accent2_200</item>
+        <item name="yoloThird">@android:color/system_accent3_100</item>
+        <item name="yoloLine">#EDEDED</item>
     </style>
 </resources>

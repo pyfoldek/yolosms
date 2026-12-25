@@ -18,6 +18,8 @@
  */
 package dev.octoshrimpy.quik.common.widget
 
+import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
+import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 import android.view.ViewGroup
 import androidx.core.view.children
 import dev.octoshrimpy.quik.common.util.extensions.dpToPx
@@ -73,6 +75,17 @@ class PreferenceView @JvmOverloads constructor(
                 layout.summaryView.setVisible(value?.isNotEmpty() == true)
             }
         }
+
+    /** Neighbouring rows get different paints. */
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        val row = (parent as? ViewGroup)?.indexOfChild(this) ?: 0
+        layout.icon.setBackgroundTint(context.resolveThemeColor(when (row % 3) {
+            0 -> R.attr.yoloPrimaryContainer
+            1 -> R.attr.yoloThird
+            else -> R.attr.yoloSecond
+        }))
+    }
 
     init {
         if (!isInEditMode) {

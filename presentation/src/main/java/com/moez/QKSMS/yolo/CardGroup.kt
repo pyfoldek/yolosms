@@ -21,7 +21,7 @@ class CardGroup @JvmOverloads constructor(
         orientation = VERTICAL
         if (!isInEditMode) {
             appComponent.inject(this)
-            background = YoloShapes.rounded(
+            background = YoloShapes.outlined(context,
                 context.resolveThemeColor(R.attr.yoloCard), YoloShapes.radius(context, prefs))
             clipToOutline = true
             val padding = 6.dpToPx(context)

@@ -16,17 +16,17 @@ object Palettes {
     const val SYSTEM = 0
 
     private val builtIn = listOf(
-        Palette(R.style.Palette_Violet, 0xFF7544D0.toInt(), 0xFFE8D5FF.toInt(), 0xFFD8BAFF.toInt(), 0xFF553C7D.toInt()),
-        Palette(R.style.Palette_Blue, 0xFF005ECE.toInt(), 0xFFD7DAFF.toInt(), 0xFFBBC3FF.toInt(), 0xFF2C4688.toInt()),
-        Palette(R.style.Palette_Sky, 0xFF006B90.toInt(), 0xFFB7E3FF.toInt(), 0xFF7CD0FF.toInt(), 0xFF004F6C.toInt()),
-        Palette(R.style.Palette_Teal, 0xFF007064.toInt(), 0xFF94EDDE.toInt(), 0xFF23DEC8.toInt(), 0xFF00534A.toInt()),
-        Palette(R.style.Palette_Green, 0xFF1E7227.toInt(), 0xFFBCE8B8.toInt(), 0xFF89D986.toInt(), 0xFF16541C.toInt()),
-        Palette(R.style.Palette_Lime, 0xFF536C00.toInt(), 0xFFD8E2A9.toInt(), 0xFFB4D34A.toInt(), 0xFF3E4F02.toInt()),
-        Palette(R.style.Palette_Amber, 0xFF875A00.toInt(), 0xFFFDD7A6.toInt(), 0xFFFFBA45.toInt(), 0xFF644200.toInt()),
-        Palette(R.style.Palette_Orange, 0xFFAB4200.toInt(), 0xFFFFD4BF.toInt(), 0xFFFFB690.toInt(), 0xFF763713.toInt()),
-        Palette(R.style.Palette_Red, 0xFFBD2729.toInt(), 0xFFFFD3CC.toInt(), 0xFFFFB4A9.toInt(), 0xFF802D28.toInt()),
-        Palette(R.style.Palette_Pink, 0xFFB42973.toInt(), 0xFFFFD0E3.toInt(), 0xFFFFB0D0.toInt(), 0xFF7F2853.toInt()),
-        Palette(R.style.Palette_Mono, 0xFF636363.toInt(), 0xFFDDDDDD.toInt(), 0xFFC6C6C6.toInt(), 0xFF494949.toInt()),
+        Palette(R.style.Palette_Violet, 0xFF5D20AB.toInt(), 0xFFD3EC5A.toInt(), 0xFFCCBAFE.toInt(), 0xFFD3EC5A.toInt()),
+        Palette(R.style.Palette_Blue, 0xFF0042B1.toInt(), 0xFFFFBE6A.toInt(), 0xFFA7C8FF.toInt(), 0xFFFFBE6A.toInt()),
+        Palette(R.style.Palette_Sky, 0xFF005574.toInt(), 0xFFFE9676.toInt(), 0xFF7BD3FE.toInt(), 0xFFFE9676.toInt()),
+        Palette(R.style.Palette_Teal, 0xFF055B51.toInt(), 0xFFFFAAF7.toInt(), 0xFF48E2CE.toInt(), 0xFFFFAAF7.toInt()),
+        Palette(R.style.Palette_Green, 0xFF025F11.toInt(), 0xFFFFAAF7.toInt(), 0xFF8DDE8D.toInt(), 0xFFFFAAF7.toInt()),
+        Palette(R.style.Palette_Lime, 0xFF435600.toInt(), 0xFFBEA9FF.toInt(), 0xFFB3D75A.toInt(), 0xFFBEA9FF.toInt()),
+        Palette(R.style.Palette_Amber, 0xFF694600.toInt(), 0xFF7CD3FF.toInt(), 0xFFFBB94E.toInt(), 0xFF7CD3FF.toInt()),
+        Palette(R.style.Palette_Orange, 0xFF7F3301.toInt(), 0xFF7CD3FF.toInt(), 0xFFFFB28E.toInt(), 0xFF7CD3FF.toInt()),
+        Palette(R.style.Palette_Red, 0xFF95000E.toInt(), 0xFF7CD3FF.toInt(), 0xFFFFAFA5.toInt(), 0xFF7CD3FF.toInt()),
+        Palette(R.style.Palette_Pink, 0xFF8E0056.toInt(), 0xFFAAF9B5.toInt(), 0xFFFEA9CC.toInt(), 0xFFAAF9B5.toInt()),
+        Palette(R.style.Palette_Mono, 0xFF4E4E4E.toInt(), 0xFFBEA9FF.toInt(), 0xFFC6C6C6.toInt(), 0xFFBEA9FF.toInt()),
     )
 
     val count get() = builtIn.size + 1

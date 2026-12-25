@@ -306,7 +306,6 @@ class MessagesAdapter @Inject constructor(
                 val colored = prefs.coloredBubbles.get()
                 setTextColor(if (colored) theme.textPrimary else view.resolveThemeColor(R.attr.yoloOnSurface))
                 setLinkTextColor(if (colored) theme.textPrimary else view.resolveThemeColor(R.attr.yoloPrimary))
-                setBackgroundTint(if (colored) theme.theme else view.resolveThemeColor(R.attr.yoloCardHigh))
                 highlightColor = view.resolveThemeColor(R.attr.yoloPrimary).withAlpha(0x5d)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     val handle = view.resolveThemeColor(R.attr.yoloPrimary)
@@ -426,6 +425,11 @@ class MessagesAdapter @Inject constructor(
                     isMe = message.isMe()
                 )
             )
+            if (!emojiOnly) setBackgroundTint(when {
+                message.isMe() -> context.resolveThemeColor(R.attr.yoloPrimaryContainer)
+                prefs.coloredBubbles.get() -> theme.theme
+                else -> context.resolveThemeColor(R.attr.yoloCard)
+            })
         }
 
         // Bind the parts

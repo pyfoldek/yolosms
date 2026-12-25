@@ -163,7 +163,6 @@
                         android:layout_height="wrap_content"
                         android:autoLink="email|phone|web"
                         android:background="@drawable/message_only"
-                        android:backgroundTint="?attr/yoloPrimaryContainer"
                         android:textColor="?attr/yoloOnPrimaryContainer"
                         android:textColorLink="?attr/yoloOnPrimaryContainer"
                         android:gravity="start|center_vertical"

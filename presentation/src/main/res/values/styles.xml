@@ -55,6 +55,8 @@
     </style>
 
     <style name="ToolbarText">
+        <item name="android:fontFamily">@font/wide</item>
+        <item name="fontFamily">@font/wide</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:background">@null</item>
@@ -79,12 +81,16 @@
     </style>
 
     <style name="CollapsingToolbarCollapsedText">
+        <item name="android:fontFamily">@font/wide</item>
+        <item name="fontFamily">@font/wide</item>
         <item name="textSize">toolbar</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="CollapsingToolbarExpandedText">
-        <item name="android:textSize">44dp</item>
+        <item name="android:fontFamily">@font/wide</item>
+        <item name="fontFamily">@font/wide</item>
+        <item name="android:textSize">30dp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
@@ -129,7 +135,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">2dp</item>
         <item name="android:maxLines">1</item>
-        <item name="android:textColor">?attr/yoloOnSurfaceVariant</item>
+        <item name="android:textColor">#D8D8D8</item>
         <item name="android:textStyle">bold</item>
         <item name="textSize">tertiary</item>
     </style>
@@ -141,7 +147,7 @@
         <item name="android:minHeight">38dp</item>
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
-        <item name="android:textColor">@color/nav_item</item>
+        <item name="android:textColor">@color/filter_chip_text</item>
         <item name="android:textStyle">bold</item>
         <item name="textSize">secondary</item>
     </style>

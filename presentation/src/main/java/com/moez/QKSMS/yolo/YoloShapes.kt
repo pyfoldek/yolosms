@@ -1,5 +1,6 @@
 package dev.octoshrimpy.quik.yolo
 
+import androidx.core.graphics.ColorUtils
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -26,15 +27,23 @@ object YoloShapes {
         cornerRadius = radius
     }
 
+    /** Flat paint inside a line. */
+    fun outlined(context: Context, color: Int, radius: Float) = rounded(color, radius).apply {
+        setStroke(2.dpToPx(context), context.resolveThemeColor(R.attr.yoloLine))
+    }
+
     /** Card with a ripple, highlighted while its row is selected (activated). */
     fun card(context: Context, prefs: Preferences): Drawable {
         val radius = radius(context, prefs)
+        // the paint is bright in both themes, white text would vanish on it
+        val darkText = ColorUtils.calculateLuminance(context.resolveThemeColor(R.attr.yoloOnSurface)) < .5
+        val selected = if (darkText) R.attr.yoloPrimaryContainer else R.attr.yoloCardHighest
         val content = StateListDrawable().apply {
             addState(
                 intArrayOf(android.R.attr.state_activated),
-                rounded(context.resolveThemeColor(R.attr.yoloPrimaryContainer), radius)
+                outlined(context, context.resolveThemeColor(selected), radius)
             )
-            addState(intArrayOf(), rounded(context.resolveThemeColor(R.attr.yoloCard), radius))
+            addState(intArrayOf(), outlined(context, context.resolveThemeColor(R.attr.yoloCard), radius))
         }
         return RippleDrawable(
             ColorStateList.valueOf(context.resolveThemeColor(R.attr.colorControlHighlight)),

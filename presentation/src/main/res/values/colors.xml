@@ -28,8 +28,8 @@
     <color name="toolbarDark">#1d262b</color>
     <color name="toolbarTranslucent">#88000000</color>
 
-    <color name="launchSurface">#F2F0F7</color>
-    <color name="backgroundLight">#F2F0F7</color>
+    <color name="launchSurface">#C9BBFE</color>
+    <color name="backgroundLight">#C9BBFE</color>
     <color name="backgroundDark">#16141B</color>
 
     <color name="textPrimary">#1C1B20</color>

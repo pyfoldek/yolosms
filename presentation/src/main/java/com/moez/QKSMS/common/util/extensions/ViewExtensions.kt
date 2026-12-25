@@ -21,6 +21,11 @@ package dev.octoshrimpy.quik.common.util.extensions
 import android.animation.LayoutTransition
 import android.content.Context
 import android.content.res.ColorStateList
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
+import android.graphics.drawable.RippleDrawable
+import android.os.Build
 import android.view.GestureDetector
 import android.view.GestureDetector.SimpleOnGestureListener
 import android.view.MotionEvent
@@ -74,9 +79,24 @@ fun ProgressBar.setTint(color: Int?) {
         else ColorStateList.valueOf(color)
 }
 
-fun View.setBackgroundTint(color: Int?) {
+/** The filled shape behind a ripple or an inset, if the background is one. */
+private fun Drawable?.filledShape(): GradientDrawable? = when (this) {
+    is GradientDrawable -> takeIf { Build.VERSION.SDK_INT >= 24 && (it.color?.defaultColor ?: 0) != 0 }
+    is InsetDrawable -> drawable.filledShape()
+    is RippleDrawable -> if (numberOfLayers > 0) getDrawable(0).filledShape() else null
+    else -> null
+}
 
-    // API 21 doesn't support this
+/** Paints the shape itself where possible, a tint would cover the outline as well. */
+fun View.setBackgroundTint(color: Int?) {
+    if (color != null && Build.VERSION.SDK_INT >= 24) {
+        val shape = background?.mutate().filledShape()
+        if (shape != null) {
+            backgroundTintList = null
+            shape.setColor(color)
+            return
+        }
+    }
 
     backgroundTintList =
         if (color == null) null
